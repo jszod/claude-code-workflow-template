@@ -13,6 +13,32 @@ fi
 
 echo "🚀 Bootstrapping '$PROJECT_NAME' with Claude Code workflow..."
 
+# Check if gh CLI is available
+if ! command -v gh &> /dev/null; then
+    echo "❌ GitHub CLI (gh) is required but not installed."
+    echo "   Install from: https://cli.github.com/"
+    exit 1
+fi
+
+# Ask user for repository visibility
+echo ""
+echo "🔒 Repository visibility:"
+echo "1) Private (recommended for most projects)"
+echo "2) Public (open source projects)"
+read -p "Choose (1 or 2) [default: 1]: " visibility_choice
+
+case $visibility_choice in
+    2)
+        GITHUB_VISIBILITY="public"
+        echo "✅ Will create public repository"
+        ;;
+    *)
+        GITHUB_VISIBILITY="private"
+        echo "✅ Will create private repository"
+        ;;
+esac
+echo ""
+
 # Create directory structure
 echo "📁 Creating directory structure..."
 mkdir -p docs/{sessions,decisions,architecture,workflows,research}
@@ -63,19 +89,39 @@ Set up project foundation and begin first development tasks.
 - Bootstrap Date: $(date +%Y-%m-%d)
 EOF
 
+# Initialize git repository if not already done
+if [ ! -d ".git" ]; then
+    echo "🔧 Initializing git repository..."
+    git init
+fi
+
+# Create GitHub repository and setup
+echo "🐙 Creating GitHub repository..."
+if [ "$GITHUB_VISIBILITY" = "public" ]; then
+    REPO_URL=$(gh repo create $PROJECT_NAME --public --source=. --push)
+else
+    REPO_URL=$(gh repo create $PROJECT_NAME --private --source=. --push)
+fi
+
+echo "📡 Setting up GitHub labels and milestone..."
+# Create essential labels (with --force to update if they exist)
+gh label create "priority:high" --color "d73a4a" --description "Critical path items, MVP blockers" --force
+gh label create "priority:medium" --color "fbca04" --description "Important but not blocking" --force
+gh label create "priority:low" --color "0e8a16" --description "Nice to have, future enhancements" --force
+gh label create "in-progress" --color "1d76db" --description "Currently being worked on" --force
+gh label create "ready-for-review" --color "0e8a16" --description "Ready for code review" --force
+gh label create "completed" --color "5319e7" --description "Work completed" --force
+
+# Create first milestone
+gh api repos/:owner/:repo/milestones -X POST -f title="Phase 1: MVP Foundation" -f description="Core functionality and basic features" -f due_on="$(date -d '+6 weeks' -Iseconds 2>/dev/null || date -v +6w -Iseconds 2>/dev/null || date --date='+6 weeks' -Iseconds)"
+
 echo ""
-echo "✅ Bootstrap complete! Next steps:"
+echo "✅ Bootstrap complete! Your project is ready:"
 echo ""
-echo "1. 📋 Complete PRD: docs/${PROJECT_NAME}-prd.md"
-echo "2. ⚙️  Customize CLAUDE.md (replace remaining {{}} placeholders)"
-echo "3. 🏷️  Create GitHub labels:"
-echo '   gh label create "priority:high" --color "d73a4a"'
-echo '   gh label create "priority:medium" --color "fbca04"'
-echo '   gh label create "priority:low" --color "0e8a16"'
-echo '   gh label create "in-progress" --color "1d76db"'
-echo '   gh label create "ready-for-review" --color "0e8a16"'
-echo '   gh label create "completed" --color "5319e7"'
-echo "4. 🎯 Create first GitHub milestone and issues from PRD"
-echo "5. 🚀 Start your first Claude Code development session!"
+echo "🔗 Repository: $REPO_URL"
+echo "📋 PRD: docs/${PROJECT_NAME}-prd.md (fill out the {{}} placeholders)"
+echo "⚙️  CLAUDE.md: Customize with project-specific details"
+echo "🎯 GitHub: Labels and milestone created automatically"
 echo ""
+echo "🚀 Next: Complete your PRD and start your first Claude Code development session!"
 echo "📖 See docs/documentation-guide.md for detailed workflow instructions"

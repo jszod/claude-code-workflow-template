@@ -9,11 +9,12 @@ Professional development workflow templates for Claude Code projects.
 # Clone this template
 git clone https://github.com/jszod/claude-code-workflow-template.git my-new-project
 cd my-new-project
-rm -rf .git && git init
+rm -rf .git
 
-# Bootstrap your project
+# Bootstrap your project (creates GitHub repo automatically!)
 chmod +x setup/bootstrap.sh
 ./setup/bootstrap.sh my-new-project "Brief project description"
+# Script will ask: Public or Private repository?
 ```
 
 ### For Existing Projects
@@ -26,10 +27,11 @@ curl -sSL https://raw.githubusercontent.com/jszod/claude-code-workflow-template/
 
 - 📋 **Structured PRD Template** - Requirements and success metrics
 - ⚙️ **CLAUDE.md Workflow** - Session tracking and development context  
-- 🔧 **GitHub Integration** - Issue/PR templates and labels
+- 🔧 **GitHub Integration** - Issue/PR templates and labels (auto-created!)
 - 📚 **Documentation Framework** - Sessions, decisions, architecture
 - 🎯 **Learning Integration** - Track learning goals with development
 - ✅ **Testing Strategy** - Progressive testing from MVP to production
+- 🚀 **One-Command Setup** - GitHub repo created automatically with labels & milestone
 
 ## Repository Structure
 

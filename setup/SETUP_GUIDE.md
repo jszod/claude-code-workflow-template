@@ -251,11 +251,11 @@ Professional development workflow templates for Claude Code projects.
 # Clone this template
 git clone https://github.com/yourusername/claude-code-workflow-template.git my-new-project
 cd my-new-project
-rm -rf .git && git init
+rm -rf .git
 
-# Bootstrap your project
+# Bootstrap your project (creates GitHub repo automatically)
 chmod +x setup/bootstrap.sh
-./setup/bootstrap.sh my-new-project "Brief project description"
+./setup/bootstrap.sh my-new-project "Brief project description" private
 ```
 
 ### For Existing Projects
@@ -318,20 +318,11 @@ git push
 git clone https://github.com/yourusername/claude-code-workflow-template.git my-awesome-project
 cd my-awesome-project
 
-# Remove template git history and initialize fresh repo
+# Remove template git history
 rm -rf .git
-git init
 
-# Bootstrap with your project details
-./setup/bootstrap.sh my-awesome-project "AI-powered document analyzer"
-
-# Create GitHub repo and push
-gh repo create my-awesome-project --public
-git add .
-git commit -m "Initial project setup with Claude Code workflow"
-git branch -M main
-git remote add origin https://github.com/yourusername/my-awesome-project.git
-git push -u origin main
+# Bootstrap with your project details (creates GitHub repo automatically)
+./setup/bootstrap.sh my-awesome-project "AI-powered document analyzer" private
 ```
 
 ### Method 2: GitHub Template Button
@@ -355,9 +346,11 @@ After bootstrapping, you'll have:
 - ✅ Professional project structure
 - ✅ PRD template ready to fill out
 - ✅ CLAUDE.md configured with session tracking
-- ✅ GitHub templates and initial session file
+- ✅ **GitHub repository created and connected**
+- ✅ **GitHub labels and milestone set up automatically**
+- ✅ Initial session file ready
 
-### Complete Your Project Setup (30-60 minutes)
+### Complete Your Project Setup (20-40 minutes)
 
 1. **Fill out your PRD** (`docs/{project-name}-prd.md`):
    - Define the problem and solution clearly
@@ -371,21 +364,7 @@ After bootstrapping, you'll have:
    - Define your architecture decisions
    - Configure learning goals and progress tracking
 
-3. **Set up GitHub**:
-   ```bash
-   # Create essential labels
-   gh label create "priority:high" --color "d73a4a"
-   gh label create "priority:medium" --color "fbca04"  
-   gh label create "priority:low" --color "0e8a16"
-   gh label create "in-progress" --color "1d76db"
-   gh label create "ready-for-review" --color "0e8a16"
-   gh label create "completed" --color "5319e7"
-   
-   # Create first milestone
-   gh milestone create "Phase 1: MVP Foundation" --description "Core functionality and basic features"
-   ```
-
-4. **Create initial GitHub issues** from your PRD phases
+3. **Create initial GitHub issues** from your PRD phases (GitHub setup is already done!)
 
 ### Start Your First Claude Code Session
 
