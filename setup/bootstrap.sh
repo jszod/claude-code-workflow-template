@@ -50,6 +50,7 @@ cp templates/CLAUDE_TEMPLATE.md CLAUDE.md
 cp templates/PRD_TEMPLATE.md docs/${PROJECT_NAME}-prd.md
 cp templates/DOCUMENTATION_STRUCTURE_GUIDE.md docs/documentation-guide.md
 cp templates/PR_TEMPLATE.md .github/pull_request_template.md
+cp templates/README_TEMPLATE.md README.md
 
 # Copy GitHub issue templates
 echo "🔧 Setting up GitHub integration..."
@@ -114,6 +115,77 @@ gh label create "completed" --color "5319e7" --description "Work completed" --fo
 
 # Create first milestone
 gh api repos/:owner/:repo/milestones -X POST -f title="Phase 1: MVP Foundation" -f description="Core functionality and basic features" -f due_on="$(date -d '+6 weeks' -Iseconds 2>/dev/null || date -v +6w -Iseconds 2>/dev/null || date --date='+6 weeks' -Iseconds)"
+
+# Extract ongoing workflow practices from setup guide
+echo "📝 Extracting development workflow documentation..."
+cat > docs/development-workflow.md << 'EOF'
+# Development Workflow Guide
+
+This document outlines the ongoing development practices for this project.
+
+## Daily Development Workflow
+
+### Issue Management & GitHub Workflow
+**Professional solo development practices with team-ready workflows:**
+
+#### Starting Work on an Issue
+1. **Assign yourself** to the issue in GitHub
+2. **Add `in-progress` label** to show active work
+3. **Comment on issue** with branch name
+4. **Update CLAUDE.md** current session focus
+5. **Create TodoWrite** plan for the issue
+
+#### During Development
+1. **Use TodoWrite** for micro-task tracking within sessions
+2. **Commit frequently** with issue references
+3. **Update GitHub issue checklist** only when major tasks complete
+4. **Run tests** before each commit
+
+#### Session End Protocol
+1. **Update GitHub issue checklist** with completed items
+2. **Update CLAUDE.md** with session progress and next steps
+3. **Ensure clean commit history** with descriptive messages
+4. **Update issue labels** if blocked or needs review
+
+### Testing Requirements
+**Every new functionality and change MUST include appropriate tests:**
+
+1. **New Features**: Write comprehensive test coverage
+2. **Bug Fixes**: Write failing test that reproduces the bug, then fix
+3. **Changes to Existing Code**: Update existing tests and add new ones
+
+### Project Management & Prioritization
+All issues should be tagged with priority levels:
+- **`priority:high`** - Critical path items, MVP blockers (red)
+- **`priority:medium`** - Important but not blocking (yellow)
+- **`priority:low`** - Nice to have, future enhancements (green)
+
+### Session-Based Development
+- Track progress through discrete development sessions
+- Update CLAUDE.md session notes in real-time
+- Document decisions in `docs/decisions/` as you make them
+- Follow GitHub workflow with proper issue→branch→PR→merge cycle
+
+---
+
+*This project was bootstrapped with [Claude Code Workflow Template](https://github.com/jszod/claude-code-workflow-template)*
+EOF
+
+# Clean up template files - project should focus on actual work
+echo "🧹 Cleaning up template files..."
+rm -rf setup/ templates/
+
+# Commit the cleanup
+git add .
+git commit -m "Clean up template files after bootstrap
+
+- Removed setup/ and templates/ directories (no longer needed)
+- Created docs/development-workflow.md with ongoing practices
+- Added bootstrap attribution to README
+
+Project now focused on actual development rather than template mechanics"
+
+git push
 
 echo ""
 echo "✅ Bootstrap complete! Your project is ready:"
