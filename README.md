@@ -40,6 +40,29 @@ curl -sSL https://raw.githubusercontent.com/jszod/claude-code-workflow-template/
 - `examples/` - Complete example projects
 - `docs/` - Usage guides and changelog
 
+## New in v1.1.0: Enhanced Session Management 🚀
+
+### Session Management Features
+
+The template now includes enhanced session management protocols to ensure consistent documentation:
+
+#### Session Start Protocol 🚀
+Ensures every session begins with proper setup and planning
+
+#### Session End Protocol ⚠️ MANDATORY
+Prevents missing documentation with clear checklist and visual warnings
+
+#### TodoWrite Integration 📋
+Pre-built checklist for copying into Claude Code's TodoWrite tool for session tracking
+
+### Key Benefits:
+- **Prevents missing session documentation** with impossible-to-miss warnings
+- **Ensures consistent project tracking** across all development sessions  
+- **Integrates with Claude Code TodoWrite** functionality for seamless workflow
+- **Visual warnings** make protocols clear and prominent
+
+See `CUSTOMIZATION_GUIDE.md` for detailed setup instructions.
+
 ## Usage Patterns
 
 1. **GitHub Template** - Use "Use this template" button

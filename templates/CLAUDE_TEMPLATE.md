@@ -48,11 +48,12 @@ Copy this file to CLAUDE.md in your project root and customize the sections mark
 
 ## Development Environment
 <!-- Customize these commands for your technology stack -->
-- **Start Server**: `{{START_COMMAND}}`
-- **Run Tests**: `{{TEST_COMMAND}}`
-- **Format Code**: `{{FORMAT_COMMAND}}`
-- **Install Deps**: `{{INSTALL_COMMAND}}`
-- **Build**: `{{BUILD_COMMAND}}`
+- **Install Dependencies**: `{{PACKAGE_MANAGER_INSTALL}}`
+- **Run Tests**: `{{PACKAGE_MANAGER_TEST}}`
+- **Format Code**: `{{PACKAGE_MANAGER_FORMAT}}`
+- **Type Check**: `{{PACKAGE_MANAGER_TYPECHECK}}`
+- **Run CLI/Application**: `{{PACKAGE_MANAGER_RUN}}`
+- **{{PROJECT_AUTH_COMMAND}}**: `{{AUTH_DESCRIPTION}}`
 <!-- Add any additional development commands -->
 {{ADDITIONAL_DEV_COMMANDS}}
 
@@ -122,17 +123,31 @@ docs/
 ## Issues & Blockers
 *{{CURRENT_ISSUES_OR_NONE}}*
 
-## Next Session Prep
-- {{PREP_ITEM}}
-- {{PREP_ITEM}}
-- {{PREP_ITEM}}
+## Session Management Protocols
 
-### Session End Protocol
+### Session Start Protocol 🚀
+**Before starting any development work:**
+1. **Update "Current Session Focus"** section above with new session info
+2. **Review previous session notes** and next steps
+3. **Create TodoWrite plan** for the session objectives
+4. **Check git status** and ensure clean working directory
+5. **Verify {{PROJECT_SPECIFIC_SETUP}}** if needed (customize for your project)
+
+### Session End Protocol ⚠️ **MANDATORY** ⚠️
+**🚨 DO NOT END SESSION WITHOUT COMPLETING ALL STEPS:**
+
 1. **Update Session Documentation** above with accomplishments and blockers
 2. **Create Session Notes** file in `docs/sessions/session-{{SESSION_NUMBER}}-{{SESSION_TOPIC}}.md`
 3. **Update GitHub Issues** with progress and next steps
 4. **Commit Session Changes** with descriptive commit message
 5. **Update Project Board** if using GitHub Projects
+
+**📋 Use TodoWrite to track each step - create todos for session end protocol**
+
+## Next Session Prep
+- {{PREP_ITEM}}
+- {{PREP_ITEM}}
+- {{PREP_ITEM}}
 
 ## Learning Goals & Progress Tracking
 
@@ -166,12 +181,22 @@ docs/
 - {{UPCOMING_MILESTONE}} (Target: {{TARGET_DATE}})
 
 ## Claude Code Workflow Notes
-- Use TodoWrite for session planning and tracking
-- Commit frequently with clear messages
-- Update this file at start/end of each session
+- **Session Start**: Follow Session Start Protocol above
+- **During Session**: Use TodoWrite for task planning and tracking
+- **Commit frequently** with clear messages
+- **Session End**: Follow Session End Protocol above (MANDATORY)
 - Use Claude Code for code generation, debugging, and architecture decisions
 - Track learning progress alongside feature development
 - Document decision rationale for future reference
+
+### **Session End Checklist** (Copy to TodoWrite):
+```
+- [ ] Update Current Session Focus in CLAUDE.md
+- [ ] Create session notes file: docs/sessions/session-XXX-topic.md
+- [ ] Update GitHub issues with progress
+- [ ] Commit all session changes  
+- [ ] Update project board status
+```
 
 ## Standard Development Workflow
 
