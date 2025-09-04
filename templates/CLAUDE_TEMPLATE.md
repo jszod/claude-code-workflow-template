@@ -58,11 +58,17 @@ Copy this file to CLAUDE.md in your project root and customize the sections mark
 {{ADDITIONAL_DEV_COMMANDS}}
 
 ## Architecture Decisions Made
-<!-- Document key technical decisions for this project -->
-1. **{{DECISION_CATEGORY}}**: {{DECISION_DESCRIPTION}}
-2. **{{DECISION_CATEGORY}}**: {{DECISION_DESCRIPTION}}
-3. **{{DECISION_CATEGORY}}**: {{DECISION_DESCRIPTION}}
-<!-- Add more as needed -->
+**ADR Location**: `docs/decisions/`
+**Current Decisions**:
+- [ADR-001: {{FIRST_DECISION_TITLE}}](docs/decisions/001-{{FIRST_DECISION_FILE}}.md) - {{STATUS}}
+- [ADR-002: {{SECOND_DECISION_TITLE}}](docs/decisions/002-{{SECOND_DECISION_FILE}}.md) - {{STATUS}}
+
+### ADR Guidelines
+- Create ADR for major architectural decisions before implementation
+- Use template in `docs/decisions/TEMPLATE.md`  
+- Update index in `docs/decisions/README.md` when adding new ADRs
+- Reference related GitHub issues and document alternatives considered
+- Include both positive and negative consequences of decisions
 
 ## Current Phase Issues (GitHub Milestone)
 <!-- Link to your GitHub issues and track progress -->
@@ -111,9 +117,10 @@ docs/
 │   ├── session-002-feature-development.md
 │   └── session-003-testing-implementation.md
 ├── decisions/                   # Architecture Decision Records
-│   ├── 001-framework-choice.md
-│   ├── 002-database-selection.md
-│   └── 003-deployment-strategy.md
+│   ├── README.md               # ADR index and guidelines
+│   ├── TEMPLATE.md             # Template for new ADRs
+│   ├── 001-initial-architecture.md # First major architectural decision
+│   └── 002-{{NEXT_DECISION}}.md    # Subsequent decisions as needed
 ├── {{PROJECT_NAME}}-prd.md      # Product Requirements Document
 └── architecture/                # Technical documentation
     ├── system-overview.md
@@ -129,9 +136,34 @@ docs/
 **Before starting any development work:**
 1. **Update "Current Session Focus"** section above with new session info
 2. **Review previous session notes** and next steps
-3. **Create TodoWrite plan** for the session objectives
+3. **Create TodoWrite plan** for the session objectives (see TodoWrite guidelines below)
 4. **Check git status** and ensure clean working directory
 5. **Verify {{PROJECT_SPECIFIC_SETUP}}** if needed (customize for your project)
+
+### Enhanced TodoWrite Usage Guidelines
+**Use TodoWrite tool for complex multi-step tasks (3+ steps or non-trivial work):**
+
+#### When to Use TodoWrite:
+- Complex multi-step tasks requiring planning
+- Non-trivial tasks needing systematic tracking
+- User explicitly requests todo list
+- Multiple tasks provided by user (numbered/comma-separated)
+- After receiving new instructions to capture requirements
+- **Critical**: Mark tasks as in_progress BEFORE starting work
+- **Critical**: Mark tasks as completed IMMEDIATELY after finishing
+
+#### When NOT to Use TodoWrite:
+- Single straightforward task
+- Trivial tasks completable in <3 simple steps
+- Purely conversational/informational tasks
+
+#### TodoWrite Best Practices:
+- **Task Descriptions**: Use imperative form ("Run tests", "Fix bug")
+- **Active Form**: Present continuous for in_progress ("Running tests", "Fixing bug")
+- **One in_progress**: Only one task should be in_progress at a time
+- **Real-time Updates**: Update status as you work, don't batch completions
+- **Completion Criteria**: Only mark complete when FULLY accomplished
+- **Error Handling**: Keep as in_progress if blocked, create new task for resolution
 
 ### Session End Protocol ⚠️ **MANDATORY** ⚠️
 **🚨 DO NOT END SESSION WITHOUT COMPLETING ALL STEPS:**
@@ -288,6 +320,68 @@ docs/
 - Run specific test file: `{{SPECIFIC_TEST_COMMAND}}`
 - Run tests with coverage: `{{COVERAGE_COMMAND}}`
 {{ADDITIONAL_TEST_COMMANDS}}
+
+### Performance & API Usage Validation
+**Critical for projects using external APIs or services:**
+
+1. **API Usage Analysis**:
+   - [ ] Count API calls per major operation
+   - [ ] Validate against service quotas/limits
+   - [ ] Identify potential batching opportunities
+   - [ ] Test with realistic data volumes
+
+2. **Performance Testing**:
+   - [ ] Benchmark key operations with realistic data
+   - [ ] Test quota/rate limit handling
+   - [ ] Validate retry mechanisms and error handling
+   - [ ] Monitor resource usage patterns
+
+3. **Early Performance Validation**:
+   - Validate performance assumptions during MVP development
+   - Don't defer performance testing until after feature completion
+   - API efficiency should be considered during architecture decisions
+
+### CLI Testing Requirements (if applicable)
+**For command-line interfaces:**
+
+1. **Integration Testing**:
+   - [ ] Test all commands with various inputs
+   - [ ] Validate help documentation and examples
+   - [ ] Test error scenarios and recovery suggestions
+   - [ ] Progress indicators and user feedback
+
+2. **User Experience Testing**:
+   - [ ] Real-world usage scenarios
+   - [ ] Error message clarity and actionability  
+   - [ ] Recovery guidance for common failures
+   - [ ] Batch operations and edge cases
+
+3. **CLI-Specific Patterns**:
+   ```python
+   # Example CLI test structure
+   def test_command_success(self, cli_runner, mock_dependencies):
+       result = cli_runner.invoke(cli, ['command', 'args'])
+       assert result.exit_code == 0
+       assert 'expected output' in result.output
+   ```
+
+### Crisis Issue Management
+**When discovering critical blocking issues:**
+
+1. **Immediate Response**:
+   - Label as `priority:high` immediately
+   - Create separate issue - don't scope-creep existing work
+   - Document user impact and temporary workarounds
+
+2. **Assessment Process**:
+   - Analyze root cause and architectural implications
+   - Create ADR if major architectural change needed
+   - Update project timeline and priorities accordingly
+
+3. **Communication**:
+   - Update related issues with discovery context
+   - Document lessons learned in session notes
+   - Consider impact on overall project roadmap
 
 ### Project Management & Prioritization
 
