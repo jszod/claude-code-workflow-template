@@ -172,9 +172,24 @@ docs/
 2. **Create Session Notes** file in `docs/sessions/session-{{SESSION_NUMBER}}-{{SESSION_TOPIC}}.md`
 3. **Update GitHub Issues** with progress and next steps
 4. **Commit Session Changes** with descriptive commit message
-5. **Update Project Board** if using GitHub Projects
+5. **Create Pull Request** (if issue work is complete):
+   - Reference issue number in PR title/description
+   - Include summary of completed work and test results
+   - Self-review before marking ready
+   - Merge PR after review
+6. **Update Project Board** if using GitHub Projects
 
 **📋 Use TodoWrite to track each step - create todos for session end protocol**
+
+### Workflow Improvements Implemented
+
+**Session End Protocol PR Consistency Fix (Template Update):**
+- ✅ **Issue Identified**: Session End Protocol was missing PR creation step, conflicting with Issue Completion workflow
+- ✅ **Root Cause**: Multiple workflow descriptions with inconsistent guidance about PR requirements
+- ✅ **Solution Applied**: Updated Session End Protocol and Checklist to include mandatory PR creation step
+- ✅ **Process Clarified**: All issue work must go through PR process, even in solo development
+
+**Key Learning**: Workflow documentation must be consistent across all sections. Always follow Issue Completion process which mandates PR creation for all changes to maintain proper git history and review practices.
 
 ## Next Session Prep
 - {{PREP_ITEM}}
@@ -226,7 +241,9 @@ docs/
 - [ ] Update Current Session Focus in CLAUDE.md
 - [ ] Create session notes file: docs/sessions/session-XXX-topic.md
 - [ ] Update GitHub issues with progress
-- [ ] Commit all session changes  
+- [ ] Commit all session changes
+- [ ] Create Pull Request (if issue work complete)
+- [ ] Self-review and merge PR
 - [ ] Update project board status
 ```
 
