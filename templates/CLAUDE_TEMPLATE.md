@@ -51,11 +51,30 @@ Copy this file to CLAUDE.md in your project root and customize the sections mark
 - **Install Dependencies**: `{{PACKAGE_MANAGER_INSTALL}}`
 - **Run Tests**: `{{PACKAGE_MANAGER_TEST}}`
 - **Format Code**: `{{PACKAGE_MANAGER_FORMAT}}`
+- **Lint Code**: `{{PACKAGE_MANAGER_LINT}}`
 - **Type Check**: `{{PACKAGE_MANAGER_TYPECHECK}}`
 - **Run CLI/Application**: `{{PACKAGE_MANAGER_RUN}}`
 - **{{PROJECT_AUTH_COMMAND}}**: `{{AUTH_DESCRIPTION}}`
 <!-- Add any additional development commands -->
 {{ADDITIONAL_DEV_COMMANDS}}
+
+### Code Quality Configuration
+**For Python projects with black formatter:**
+```ini
+# .flake8
+[flake8]
+max-line-length = 88
+extend-ignore = E203, W503
+```
+
+**For other languages:**
+<!-- Configure your linter to align with your formatter -->
+{{LANGUAGE_SPECIFIC_LINT_CONFIG}}
+
+**Code Quality Standards:**
+- All lint checks must pass before committing
+- Align linter line length with formatter settings
+- Focus on actionable code quality issues, not formatting noise
 
 ## Architecture Decisions Made
 **ADR Location**: `docs/decisions/`
@@ -471,6 +490,7 @@ CUSTOMIZATION CHECKLIST:
 □ Create PRD using PRD_TEMPLATE.md (copy to docs/{{PROJECT_NAME}}-prd.md)
 □ Replace all {{}} placeholders with project-specific values
 □ Update Development Environment commands for your stack
+□ Configure Code Quality tools (.flake8, eslint, etc.) for your language
 □ Customize Architecture Decisions for your project
 □ Add your GitHub milestone and issue URLs
 □ Update Key Files & Components structure
