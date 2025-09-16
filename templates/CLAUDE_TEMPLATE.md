@@ -175,7 +175,8 @@ docs/
 ├── patterns/                    # Proven implementation patterns
 │   ├── TEXT_PROCESSING_PATTERN.md # Two-phase text processing architecture
 │   ├── VISUAL_TESTING_PATTERN.md  # Multi-level visual quality testing
-│   └── API_OPTIMIZATION_PATTERN.md # Batched API operations strategy
+│   ├── API_OPTIMIZATION_PATTERN.md # Batched API operations strategy
+│   └── AI_DEVELOPMENT_PATTERN.md  # AI-optimized PRD evolution framework
 └── architecture/                # Technical documentation
     ├── system-overview.md
     └── api-documentation.md
@@ -184,119 +185,35 @@ docs/
 ## Issues & Blockers
 *{{CURRENT_ISSUES_OR_NONE}}*
 
-## AI-Optimized PRD Evolution Framework
+## AI-Optimized Development Protocols
 
-### Requirement Specificity Framework
+This template includes proven patterns for effective human-AI collaboration discovered through real project development.
 
-AI agents require different specification levels than humans for effective collaboration:
+### AI Development Framework
+**Quick Reference**: [AI Development Pattern](docs/patterns/AI_DEVELOPMENT_PATTERN.md)
 
-#### HIGH SPECIFICITY (AI Implementation Ready)
-Requirements with concrete specifications that AI agents can implement directly:
+**Key Concepts**:
+- **Requirement Specificity Levels**: HIGH (AI-ready) / MEDIUM (collaboration) / LOW (human-driven)
+- **PRD Evolution Triggers**: When and how requirements should evolve during development
+- **Human-AI Collaboration**: Clear responsibility delineation and handoff patterns
+- **Enhanced Session Protocols**: PRD evolution checks integrated into development workflow
 
-**Characteristics**:
-- Concrete acceptance criteria with measurable outcomes
-- Specific technical constraints and architecture decisions
-- Clear success/failure conditions
-- Well-defined interfaces and data structures
+**When to Use**:
+- AI-assisted development projects requiring iterative requirement refinement
+- Projects where implementation discoveries drive requirement evolution
+- Complex technical projects with significant unknowns requiring investigation sessions
 
-**Examples**:
-- "CLI returns exit code 0 for success, 1 for failures with descriptive error messages"
-- "Process documents up to 1MB efficiently with 95% conversion accuracy"
-- "API rate limits: Implement exponential backoff for 429 responses"
+### Session Protocol Enhancements
 
-**AI Agent Action**: Implement directly without human clarification
+#### PRD Evolution Integration
+Add to Session Start Protocol:
+- Review PRD for specification gaps from recent sessions
+- Check for evolution triggers from last session
 
-#### MEDIUM SPECIFICITY (Human-AI Collaboration)
-Requirements requiring human judgment that evolve during development:
-
-**Characteristics**:
-- Feature priorities that shift based on usage patterns
-- Quality thresholds discovered through testing
-- Integration boundaries that emerge during implementation
-- Performance requirements that adjust based on real data
-
-**Examples**:
-- "Visual quality priority (evolved from LOW to CRITICAL after user testing)"
-- "Error handling approach (discovered need for progressive failure reporting)"
-- "Integration scope (CI/CD compatibility became essential requirement)"
-
-**AI Agent Action**: Implement with human validation and requirement refinement
-
-#### LOW SPECIFICITY (Human-Driven Evolution)
-Strategic elements refined through real usage and feedback:
-
-**Characteristics**:
-- Success metrics that evolve through development
-- UX principles that emerge from user testing
-- Future vision that develops through building
-- Strategic decisions requiring business judgment
-
-**Examples**:
-- "User adoption measured by real project conversions (refined through development)"
-- "Developer-first design philosophy with sensible defaults (emerged from usage)"
-- "Future bidirectional sync capabilities (evolved through building)"
-
-**AI Agent Action**: Request human clarification or mark as investigation needed
-
-### PRD Evolution Triggers
-
-#### HIGH PRIORITY Evolution (Update Immediately)
-- **AI Agent Blocked**: Specification gaps prevent implementation progress
-- **Technical Impossibility**: Implementation reveals requirement conflicts
-- **User Feedback**: Real usage fundamentally changes assumptions
-
-**Action**: Update PRD immediately, document evolution rationale
-
-#### MEDIUM PRIORITY Evolution (Update at Phase Completion)
-- **Feature Priority Shifts**: Usage patterns change relative importance
-- **Success Metrics Refinement**: Real data requires threshold adjustments
-- **Scope Boundary Clarification**: Complexity understanding evolves
-
-**Action**: Update PRD at phase completion, document priority changes
-
-#### LOW PRIORITY Evolution (Update at Milestone Review)
-- **UX Improvements**: User testing reveals experience enhancements
-- **Performance Requirements**: Real usage patterns adjust expectations
-- **Future Planning**: Current phase learnings inform next phase scope
-
-**Action**: Update PRD at milestone reviews, document strategic evolution
-
-### Human-AI Collaboration Protocols
-
-#### Human Responsibilities
-- Define core problem and success metrics (strategic direction)
-- Test and validate AI implementations (quality validation)
-- Discover emergent requirements (user feedback integration)
-- Evolve PRD based on learnings (requirement refinement)
-- Handle investigation sessions (complex/blocked technical challenges)
-
-#### AI Agent Responsibilities
-- Implement HIGH SPECIFICITY requirements (concrete specifications)
-- Build features meeting defined standards (testing, code quality, documentation)
-- Handle technical implementation details (architecture, coding patterns)
-- Identify specification gaps (block progress when requirements insufficient)
-- Maintain development standards (linting, type hints, test coverage)
-
-#### Handoff Patterns
-- **AI implements** → **Human validates** → **Requirements evolve** → **AI implements refined specs**
-- **AI blocked** → **Human investigates** → **Requirements clarified** → **AI resumes implementation**
-- **Technical discovery** → **Human assesses impact** → **PRD updated** → **AI continues with new understanding**
-
-### Enhanced Session Protocols
-
-#### Session Start Protocol Enhancement
-1. Review current PRD state for specification gaps revealed by recent sessions
-2. Check for evolution triggers - did last session change requirement understanding?
-3. Plan session work based on HIGH SPECIFICITY items ready for AI implementation
-4. Identify potential investigation needs for complex/blocked work
-
-#### Session End Protocol Enhancement
-1. **PRD Evolution Check**: Did implementation reveal requirement gaps or changes?
-2. **Update PRD if needed**: Capture new HIGH SPECIFICITY requirements discovered
-3. **Document evolution rationale**: Why requirements changed based on real implementation
-4. **Plan next session work**: Update with evolved understanding
-
-**Use [Investigation Session Template](docs/sessions/SESSION_INVESTIGATION_TEMPLATE.md) for blocked/complex work**
+Add to Session End Protocol:
+- **PRD Evolution Check**: Did implementation reveal requirement changes?
+- **Document evolution rationale**: Why requirements changed
+- **Use [Investigation Session Template](docs/sessions/SESSION_INVESTIGATION_TEMPLATE.md)** for blocked/complex work
 
 ## Session Management Protocols
 
