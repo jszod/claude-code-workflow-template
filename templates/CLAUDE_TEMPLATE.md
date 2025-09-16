@@ -112,6 +112,35 @@ extend-ignore = E203, W503
 
 ## Session Documentation
 
+### Session Types & Templates
+
+Choose the appropriate session type based on your work:
+
+#### Standard Implementation Session
+**Use for**: Successful feature implementations, bug fixes, standard development work
+**Template**: [SESSION_TEMPLATE.md](docs/sessions/SESSION_TEMPLATE.md)
+**When to use**:
+- Implementing features with clear requirements
+- Bug fixes with known solutions
+- Standard development tasks
+- Refactoring and optimization work
+
+#### Investigation Session
+**Use for**: Multiple failed approaches, research sessions, blocked/complex implementations
+**Template**: [SESSION_INVESTIGATION_TEMPLATE.md](docs/sessions/SESSION_INVESTIGATION_TEMPLATE.md)
+**When to use**:
+- Multiple implementation approaches have failed
+- Technical blockers require architectural research
+- Complex requirements need feasibility analysis
+- Deep technical investigations are required
+
+**Investigation Session Structure**:
+- **Document all approaches attempted** with evidence of failures
+- **Identify root technical blockers** preventing progress
+- **Capture what actually works** to preserve functional components
+- **Extract technical lessons learned** for future work
+- **Provide research phase recommendations** for next attempts
+
 ### Current Session Notes
 **Session {{SESSION_NUMBER}}** - {{SESSION_DATE}}
 - **Focus**: {{SESSION_FOCUS}}
@@ -132,6 +161,8 @@ extend-ignore = E203, W503
 ```
 docs/
 ├── sessions/                    # Session-by-session development notes
+│   ├── SESSION_TEMPLATE.md     # Template for standard implementation sessions
+│   ├── SESSION_INVESTIGATION_TEMPLATE.md # Template for research/blocked sessions
 │   ├── session-001-initial-setup.md
 │   ├── session-002-feature-development.md
 │   └── session-003-testing-implementation.md
@@ -141,6 +172,11 @@ docs/
 │   ├── 001-initial-architecture.md # First major architectural decision
 │   └── 002-{{NEXT_DECISION}}.md    # Subsequent decisions as needed
 ├── {{PROJECT_NAME}}-prd.md      # Product Requirements Document
+├── patterns/                    # Proven implementation patterns
+│   ├── TEXT_PROCESSING_PATTERN.md # Two-phase text processing architecture
+│   ├── VISUAL_TESTING_PATTERN.md  # Multi-level visual quality testing
+│   ├── API_OPTIMIZATION_PATTERN.md # Batched API operations strategy
+│   └── AI_DEVELOPMENT_PATTERN.md  # AI-optimized PRD evolution framework
 └── architecture/                # Technical documentation
     ├── system-overview.md
     └── api-documentation.md
@@ -148,6 +184,36 @@ docs/
 
 ## Issues & Blockers
 *{{CURRENT_ISSUES_OR_NONE}}*
+
+## AI-Optimized Development Protocols
+
+This template includes proven patterns for effective human-AI collaboration discovered through real project development.
+
+### AI Development Framework
+**Quick Reference**: [AI Development Pattern](docs/patterns/AI_DEVELOPMENT_PATTERN.md)
+
+**Key Concepts**:
+- **Requirement Specificity Levels**: HIGH (AI-ready) / MEDIUM (collaboration) / LOW (human-driven)
+- **PRD Evolution Triggers**: When and how requirements should evolve during development
+- **Human-AI Collaboration**: Clear responsibility delineation and handoff patterns
+- **Enhanced Session Protocols**: PRD evolution checks integrated into development workflow
+
+**When to Use**:
+- AI-assisted development projects requiring iterative requirement refinement
+- Projects where implementation discoveries drive requirement evolution
+- Complex technical projects with significant unknowns requiring investigation sessions
+
+### Session Protocol Enhancements
+
+#### PRD Evolution Integration
+Add to Session Start Protocol:
+- Review PRD for specification gaps from recent sessions
+- Check for evolution triggers from last session
+
+Add to Session End Protocol:
+- **PRD Evolution Check**: Did implementation reveal requirement changes?
+- **Document evolution rationale**: Why requirements changed
+- **Use [Investigation Session Template](docs/sessions/SESSION_INVESTIGATION_TEMPLATE.md)** for blocked/complex work
 
 ## Session Management Protocols
 
