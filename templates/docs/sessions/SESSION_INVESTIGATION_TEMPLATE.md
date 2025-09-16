@@ -1,0 +1,216 @@
+# Session XXX: {{INVESTIGATION_TOPIC}} Investigation
+
+**Date**: {{DATE}}
+**Issue**: #{{ISSUE_NUMBER}} - {{ISSUE_DESCRIPTION}}
+**Branch**: `{{BRANCH_NAME}}`
+**Status**: INVESTIGATION COMPLETED - {{OUTCOME_SUMMARY}}
+**Type**: Technical Investigation / Research Session
+
+## Session Objectives
+
+{{INVESTIGATION_GOALS_DESCRIPTION}}
+
+**Expected Outcome**: {{EXPECTED_TECHNICAL_RESULT}}
+
+**Actual Outcome**: {{ACTUAL_INVESTIGATION_RESULT}}
+
+## Investigation Summary
+
+{{HIGH_LEVEL_SUMMARY_OF_RESEARCH_AND_ATTEMPTS}}
+
+## Approaches Attempted and Results
+
+### Attempt 1: {{APPROACH_NAME}} {{SUCCESS_OR_FAILURE_EMOJI}}
+
+**Approach**: {{APPROACH_DESCRIPTION}}
+
+**Implementation**:
+- {{IMPLEMENTATION_DETAIL_1}}
+- {{IMPLEMENTATION_DETAIL_2}}
+- {{IMPLEMENTATION_DETAIL_3}}
+
+**Result**: {{OUTCOME_DESCRIPTION}}
+
+**Evidence**: {{REFERENCE_TO_ACTUAL_OUTPUT_SCREENSHOTS_OR_DATA}}
+
+**Root Cause**: {{WHY_THIS_APPROACH_FAILED}}
+
+**Technical Blocker**: {{CORE_TECHNICAL_ISSUE_IDENTIFIED}}
+
+### Attempt 2: {{APPROACH_NAME}} {{SUCCESS_OR_FAILURE_EMOJI}}
+
+**Approach**: {{APPROACH_DESCRIPTION}}
+
+**Implementation**:
+- {{IMPLEMENTATION_DETAIL_1}}
+- {{IMPLEMENTATION_DETAIL_2}}
+- {{IMPLEMENTATION_DETAIL_3}}
+
+**Result**: {{OUTCOME_DESCRIPTION}}
+
+**Evidence**: {{REFERENCE_TO_ACTUAL_OUTPUT_SCREENSHOTS_OR_DATA}}
+
+**Root Cause**: {{WHY_THIS_APPROACH_FAILED}}
+
+**Technical Blocker**: {{CORE_TECHNICAL_ISSUE_IDENTIFIED}}
+
+### Attempt 3: {{APPROACH_NAME}} {{SUCCESS_OR_FAILURE_EMOJI}}
+
+**Approach**: {{APPROACH_DESCRIPTION}}
+
+**Implementation**:
+{{CODE_BLOCK_OR_IMPLEMENTATION_DETAILS}}
+
+**Result**: {{OUTCOME_DESCRIPTION}}
+
+**Evidence**: {{REFERENCE_TO_ACTUAL_OUTPUT_SCREENSHOTS_OR_DATA}}
+
+**Root Cause**: {{WHY_THIS_APPROACH_FAILED}}
+
+**Technical Blocker**: {{CORE_TECHNICAL_ISSUE_IDENTIFIED}}
+
+## Root Technical Blockers Identified
+
+### 1. {{PRIMARY_BLOCKER_NAME}}
+
+**Problem**: {{TECHNICAL_PROBLEM_DESCRIPTION}}
+
+**Details**:
+- {{TECHNICAL_DETAIL_1}}
+- {{TECHNICAL_DETAIL_2}}
+- {{TECHNICAL_DETAIL_3}}
+
+**Impact**: {{HOW_THIS_PREVENTS_SUCCESS}}
+
+### 2. {{SECONDARY_BLOCKER_NAME}}
+
+**Problem**: {{TECHNICAL_PROBLEM_DESCRIPTION}}
+
+**Details**:
+- {{TECHNICAL_DETAIL_1}}
+- {{TECHNICAL_DETAIL_2}}
+- {{TECHNICAL_DETAIL_3}}
+
+**Impact**: {{HOW_THIS_PREVENTS_SUCCESS}}
+
+### 3. {{TERTIARY_BLOCKER_NAME}}
+
+**Problem**: {{TECHNICAL_PROBLEM_DESCRIPTION}}
+
+**Details**:
+- {{TECHNICAL_DETAIL_1}}
+- {{TECHNICAL_DETAIL_2}}
+- {{TECHNICAL_DETAIL_3}}
+
+**Impact**: {{HOW_THIS_PREVENTS_SUCCESS}}
+
+## What Actually Works ✅
+
+### {{FUNCTIONAL_COMPONENT_1}}
+- ✅ **{{WHAT_WORKS}}**: {{DESCRIPTION_OF_FUNCTIONAL_PART}}
+- ✅ **{{WHAT_WORKS}}**: {{DESCRIPTION_OF_FUNCTIONAL_PART}}
+- ✅ **{{WHAT_WORKS}}**: {{DESCRIPTION_OF_FUNCTIONAL_PART}}
+
+### {{FUNCTIONAL_COMPONENT_2}}
+- ✅ **{{WHAT_WORKS}}**: {{DESCRIPTION_OF_FUNCTIONAL_PART}}
+- ✅ **{{WHAT_WORKS}}**: {{DESCRIPTION_OF_FUNCTIONAL_PART}}
+
+## Technical Lessons Learned
+
+### 1. {{LESSON_TITLE}}
+**Learning**: {{TECHNICAL_INSIGHT_DISCOVERED}}
+**Impact**: {{HOW_THIS_AFFECTS_FUTURE_WORK}}
+**Recommendation**: {{ACTIONABLE_GUIDANCE_FOR_FUTURE}}
+
+### 2. {{LESSON_TITLE}}
+**Learning**: {{TECHNICAL_INSIGHT_DISCOVERED}}
+**Impact**: {{HOW_THIS_AFFECTS_FUTURE_WORK}}
+**Recommendation**: {{ACTIONABLE_GUIDANCE_FOR_FUTURE}}
+
+### 3. {{LESSON_TITLE}}
+**Learning**: {{TECHNICAL_INSIGHT_DISCOVERED}}
+**Impact**: {{HOW_THIS_AFFECTS_FUTURE_WORK}}
+**Recommendation**: {{ACTIONABLE_GUIDANCE_FOR_FUTURE}}
+
+## Research Phase Recommendations
+
+### Immediate Research Needed
+1. **{{RESEARCH_AREA}}**: {{WHAT_NEEDS_TO_BE_INVESTIGATED}}
+2. **{{RESEARCH_AREA}}**: {{WHAT_NEEDS_TO_BE_INVESTIGATED}}
+3. **{{RESEARCH_AREA}}**: {{WHAT_NEEDS_TO_BE_INVESTIGATED}}
+
+### Alternative Approaches to Investigate
+1. **{{ALTERNATIVE_APPROACH}}**: {{DESCRIPTION_AND_WHY_IT_MIGHT_WORK}}
+2. **{{ALTERNATIVE_APPROACH}}**: {{DESCRIPTION_AND_WHY_IT_MIGHT_WORK}}
+3. **{{ALTERNATIVE_APPROACH}}**: {{DESCRIPTION_AND_WHY_IT_MIGHT_WORK}}
+
+### Future Implementation Strategy
+1. **{{STRATEGY_STEP}}**: {{SPECIFIC_APPROACH_RECOMMENDATION}}
+2. **{{STRATEGY_STEP}}**: {{SPECIFIC_APPROACH_RECOMMENDATION}}
+3. **{{STRATEGY_STEP}}**: {{SPECIFIC_APPROACH_RECOMMENDATION}}
+
+## Issues Created for Future Work
+
+### Issue #{{NEW_ISSUE_NUMBER}}: {{ISSUE_TITLE}}
+**Purpose**: {{WHY_THIS_ISSUE_IS_NEEDED}}
+**Priority**: {{HIGH_MEDIUM_LOW}} - {{JUSTIFICATION}}
+**Status**: {{CREATED_READY_BLOCKED_ETC}}
+
+### Issue #{{NEW_ISSUE_NUMBER}}: {{ISSUE_TITLE}}
+**Purpose**: {{WHY_THIS_ISSUE_IS_NEEDED}}
+**Priority**: {{HIGH_MEDIUM_LOW}} - {{JUSTIFICATION}}
+**Status**: {{CREATED_READY_BLOCKED_ETC}}
+
+## Time Investment Analysis
+
+**Total Time Spent**: {{HOURS_ESTIMATE}}
+**Phases**:
+- {{PHASE_NAME}}: {{TIME_ESTIMATE}}
+- {{PHASE_NAME}}: {{TIME_ESTIMATE}}
+- {{PHASE_NAME}}: {{TIME_ESTIMATE}}
+
+**Value Delivered**:
+- ❌ {{WHAT_DIDNT_WORK}}
+- ✅ {{WHAT_VALUE_WAS_CREATED}}
+- ✅ {{KNOWLEDGE_GAINED}}
+- ✅ {{FUTURE_DIRECTION_CLARITY}}
+
+## Next Steps Recommendations
+
+### Immediate (Next Session)
+**Recommendation**: {{IMMEDIATE_ACTION_PLAN}}
+- **{{ALTERNATIVE_WORK}}**: {{RATIONALE_FOR_SWITCHING_FOCUS}}
+
+**Rationale**: {{WHY_THIS_IS_THE_BEST_NEXT_STEP}}
+
+### Future {{BLOCKED_AREA}} Work
+**Approach**: {{STRATEGY_FOR_EVENTUAL_RESOLUTION}}
+1. **{{PHASE_NAME}}**: {{WHAT_NEEDS_TO_HAPPEN}}
+2. **{{PHASE_NAME}}**: {{NEXT_STEPS}}
+3. **{{PHASE_NAME}}**: {{FINAL_IMPLEMENTATION_APPROACH}}
+
+### {{RELATED_INFRASTRUCTURE}} Priority
+**Recommendation**: {{INFRASTRUCTURE_RECOMMENDATION}}
+**Rationale**: {{WHY_THIS_SUPPORTS_MAIN_GOALS}}
+
+## Session Outcomes
+
+### ✅ Investigation Completed
+- **{{OUTCOME}}** {{DESCRIPTION}}
+- **{{OUTCOME}}** {{DESCRIPTION}}
+- **{{OUTCOME}}** {{DESCRIPTION}}
+- **{{OUTCOME}}** {{DESCRIPTION}}
+
+### ✅ Technical Debt Managed
+- **{{DEBT_ITEM}}** - {{HOW_IT_WAS_HANDLED}}
+- **{{DEBT_ITEM}}** - {{HOW_IT_WAS_HANDLED}}
+- **{{DEBT_ITEM}}** - {{HOW_IT_WAS_HANDLED}}
+
+### ✅ Future Work Planned
+- **{{PLANNING_ITEM}}** {{DESCRIPTION}}
+- **{{PLANNING_ITEM}}** {{DESCRIPTION}}
+- **{{PLANNING_ITEM}}** {{DESCRIPTION}}
+
+---
+
+**Template Learning Captured**: {{DESCRIPTION_OF_WORKFLOW_PATTERN_ESTABLISHED}}
