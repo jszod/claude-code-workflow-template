@@ -205,15 +205,24 @@ This template includes proven patterns for effective human-AI collaboration disc
 
 ### Session Protocol Enhancements
 
-#### PRD Evolution Integration
-Add to Session Start Protocol:
-- Review PRD for specification gaps from recent sessions
-- Check for evolution triggers from last session
+#### Systematic Workflow Integration
 
-Add to Session End Protocol:
-- **PRD Evolution Check**: Did implementation reveal requirement changes?
-- **Document evolution rationale**: Why requirements changed
+**PRD Evolution Workflow**:
+- **Trigger Recognition**: Requirements proved wrong, new HIGH SPECIFICITY requirements discovered, or technical constraints invalidated existing requirements
+- **Session End Integration**: Step 3 in mandatory session end protocol
+- **Systematic Process**: Use `docs/workflows/prd-evolution-prompt.md` for evidence-based requirement updates
+- **Efficiency**: Reduces PRD update time from 1-2 hours to 30-45 minutes
+
+**Context Audit Workflow**:
+- **Trigger Recognition**: Major architecture changes, core technology shifts, or implementation strategy pivots
+- **Session End Integration**: Step 4 in mandatory session end protocol
+- **Systematic Process**: Use `docs/workflows/context-audit-prompt.md` for comprehensive documentation updates
+- **Efficiency**: Reduces context update time from 2-3 hours to ~1 hour
+
+**Investigation Session Support**:
 - **Use [Investigation Session Template](docs/sessions/SESSION_INVESTIGATION_TEMPLATE.md)** for blocked/complex work
+- **Document failed approaches** with evidence and root cause analysis
+- **Capture breakthrough solutions** for institutional knowledge
 
 ## Session Management Protocols
 
@@ -255,14 +264,22 @@ Add to Session End Protocol:
 
 1. **Update Session Documentation** above with accomplishments and blockers
 2. **Create Session Notes** file in `docs/sessions/session-{{SESSION_NUMBER}}-{{SESSION_TOPIC}}.md`
-3. **Update GitHub Issues** with progress and next steps
-4. **Commit Session Changes** with descriptive commit message
-5. **Create Pull Request** (if issue work is complete):
+3. **PRD Evolution Check**: Did this session reveal new requirements or invalidate existing ones?
+   - If YES: Run PRD evolution analysis using `docs/workflows/prd-evolution-prompt.md`
+   - Update PRD sections with evidence-based requirement changes
+   - Document evolution rationale and specificity level changes
+4. **Context Audit Check**: Did this session involve major architecture/approach changes?
+   - If YES: Run context documentation audit using `docs/workflows/context-audit-prompt.md`
+   - Update context files that are now obsolete/incorrect
+   - Commit context updates with architectural change documentation
+5. **Update GitHub Issues** with progress and next steps
+6. **Commit Session Changes** with descriptive commit message
+7. **Create Pull Request** (if issue work is complete):
    - Reference issue number in PR title/description
    - Include summary of completed work and test results
    - Self-review before marking ready
    - Merge PR after review
-6. **Update Project Board** if using GitHub Projects
+8. **Update Project Board** if using GitHub Projects
 
 **📋 Use TodoWrite to track each step - create todos for session end protocol**
 

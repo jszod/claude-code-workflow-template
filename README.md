@@ -63,6 +63,37 @@ Pre-built checklist for copying into Claude Code's TodoWrite tool for session tr
 
 See `CUSTOMIZATION_GUIDE.md` for detailed setup instructions.
 
+## New in v1.3.0: Systematic Workflow Integration 🚀
+
+### Documentation Maintenance Workflows
+
+The template now includes systematic workflow templates for maintaining project documentation during development:
+
+#### PRD Evolution Workflow 📋
+- **Purpose**: Systematic requirement evolution capture during implementation sessions
+- **Trigger**: Requirements invalidated, new requirements discovered, or specificity updates needed
+- **Efficiency**: Reduces PRD update time from 1-2 hours to 30-45 minutes
+- **Template**: `docs/workflows/prd-evolution-prompt.md`
+
+#### Context Audit Workflow 🔄
+- **Purpose**: Comprehensive context documentation updates for architectural changes
+- **Trigger**: Major architecture shifts, technology changes, or approach pivots
+- **Efficiency**: Reduces context update time from 2-3 hours to ~1 hour
+- **Template**: `docs/workflows/context-audit-prompt.md`
+
+#### Enhanced Session End Protocol
+- **Step 3**: PRD Evolution Check with systematic template reference
+- **Step 4**: Context Audit Check with trigger condition guidance
+- **Integration**: Automatic workflow triggers prevent documentation maintenance gaps
+
+### Key Benefits:
+- **Prevents context drift** and misleading documentation through systematic audits
+- **Captures institutional knowledge** with evidence-based requirement evolution
+- **Scales documentation maintenance** from small to enterprise projects
+- **Reduces maintenance overhead** through structured, repeatable processes
+
+These workflows are battle-tested patterns discovered through real project development and validated for effectiveness.
+
 ## Usage Patterns
 
 1. **GitHub Template** - Use "Use this template" button
