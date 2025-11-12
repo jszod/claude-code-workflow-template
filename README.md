@@ -1,103 +1,165 @@
 # Claude Code Workflow Template
 
-Professional development workflow templates for Claude Code projects.
+Two-level PRD workflow for Claude Code: Project vision → Feature specs → Task breakdowns.
 
-## Quick Start
+## Setup
 
-### For New Projects
+```bash
+# Use GitHub template button, then:
+./setup/init.sh my-project "Brief description"
+```
+
+Creates project with docs structure, GitHub templates, and Claude Code context.
+
+**Other installation options:** See [Installation Options](#installation-options) below.
+
+## How to Use
+
+### 1. Create Project PRD (High-Level Vision)
+
+In Claude Code, generate your project-level PRD:
+
+```
+Create a project PRD for [your idea] using @docs/my-project-prd.md as the template.
+
+Context:
+- Problem I'm solving: [problem]
+- Target users: [users]
+- Key features: [features]
+```
+
+Claude fills out the template. Review and refine.
+
+### 2. Plan Features
+
+**Simple features** → Create GitHub issues directly:
+```bash
+gh issue create --title "User Auth" --label "feature,P0" --milestone "Phase 1"
+```
+
+**Complex features** → Start with feature PRD:
+```
+Create a feature PRD for user authentication using @templates/FEATURE_PRD_TEMPLATE.md
+
+The feature should:
+- Allow email/password registration
+- Secure password storage with bcrypt
+- Session management with JWT
+- Password reset flow
+
+Save to docs/features/user-auth-prd.md
+```
+
+Then create GitHub issue with link to PRD.
+
+### 3. Generate Task Breakdown
+
+Before implementing, break feature into tasks:
+
+```
+Generate implementation tasks for the user auth feature using @templates/TASK_GENERATION_TEMPLATE.md and @docs/features/user-auth-prd.md
+
+Save to docs/tasks/tasks-user-auth.md
+```
+
+Claude creates hierarchical checklist: setup → implementation → testing → review.
+
+### 4. Implement with Session Tracking
+
+```bash
+git checkout -b feature/user-auth
+```
+
+During implementation:
+- Check off tasks in `docs/tasks/tasks-user-auth.md` as you complete them
+- Commit task file updates with code changes
+- Track session progress in `docs/sessions/`
+
+### 5. Complete Feature
+
+```bash
+git add . && git commit -m "feat: user authentication"
+gh pr create
+```
+
+## File Structure
+
+**What you get** (`template-structure/` → copied to your project):
+
+```
+my-project/
+├── docs/
+│   ├── features/          # Feature PRDs (generated as needed)
+│   ├── tasks/             # Task breakdowns (generated from feature PRDs)
+│   ├── sessions/          # Session logs
+│   └── my-project-prd.md  # Project-level PRD
+├── .github/               # Issue/PR templates
+└── CLAUDE.md              # Claude Code context
+```
+
+**Reference templates** (in original repo, use with `@templates/...`):
+
+```
+templates/
+├── FEATURE_PRD_TEMPLATE.md       # 9-section lightweight feature PRD
+├── TASK_GENERATION_TEMPLATE.md   # Hierarchical task breakdown
+└── PRD_TEMPLATE.md                # Comprehensive project PRD reference
+```
+
+## Two Workflow Patterns
+
+### GitHub-First (Quick)
+Issue → Milestone → Feature PRD (when ready) → Tasks → Code
+
+### Project-First (Complex)
+Feature PRD → Explore design → Tasks → Create issue → Code
+
+Use what fits the feature complexity.
+
+## Key Templates
+
+**Using templates in Claude Code:**
+- Reference with `@templates/FEATURE_PRD_TEMPLATE.md`
+- Claude reads template structure and generates content
+- Review and refine the output
+- Save to appropriate location
+
+**Task tracking:**
+- `docs/tasks/tasks-*.md` - Permanent feature task list (version controlled)
+- `docs/sessions/` - Session logs with progress notes
+
+## Installation Options
+
+### Option 1: GitHub Template (Recommended)
+
+```bash
+# Click "Use this template" on GitHub, clone your repo, then:
+cd your-new-repo
+./setup/init.sh my-project "Brief description"
+```
+
+### Option 2: Clone and Initialize
+
 ```bash
 # Clone this template
-git clone https://github.com/jszod/claude-code-workflow-template.git my-new-project
-cd my-new-project
-rm -rf .git
+git clone https://github.com/jszod/claude-code-workflow-template.git
+cd claude-code-workflow-template
 
-# Bootstrap your project (creates GitHub repo automatically!)
-chmod +x setup/bootstrap.sh
-./setup/bootstrap.sh my-new-project "Brief project description"
-# Script will ask: Public or Private repository?
+# Initialize new project (creates in parent directory)
+./setup/init.sh my-new-project "Brief description"
 ```
 
-### For Existing Projects
-```bash
-# Add templates to existing project
-curl -sSL https://raw.githubusercontent.com/jszod/claude-code-workflow-template/main/setup/bootstrap.sh | bash -s -- my-project
-```
+Script will prompt for GitHub repo creation (optional) and visibility (private/public).
 
-## What You Get
+### Option 3: Manual Setup
 
-- 📋 **Structured PRD Template** - Requirements and success metrics
-- ⚙️ **CLAUDE.md Workflow** - Session tracking and development context  
-- 🔧 **GitHub Integration** - Issue/PR templates and labels (auto-created!)
-- 📚 **Documentation Framework** - Sessions, decisions, architecture
-- 🎯 **Learning Integration** - Track learning goals with development
-- ✅ **Testing Strategy** - Progressive testing from MVP to production
-- 🚀 **One-Command Setup** - GitHub repo created automatically with labels & milestone
+Browse `template-structure/` to see the exact project structure, then manually copy what you need. Replace `{{PROJECT_NAME}}` and `{{PROJECT_DESCRIPTION}}` placeholders in `.template` files.
 
-## Repository Structure
+## Documentation
 
-- `templates/` - Core workflow templates
-- `setup/` - Bootstrap script and GitHub templates  
-- `examples/` - Complete example projects
-- `docs/` - Usage guides and changelog
+- `setup/SETUP_GUIDE.md` - Complete workflow patterns and best practices
+- `template-structure/docs/documentation-guide.md` - Documentation structure
 
-## New in v1.1.0: Enhanced Session Management 🚀
+## Credits
 
-### Session Management Features
-
-The template now includes enhanced session management protocols to ensure consistent documentation:
-
-#### Session Start Protocol 🚀
-Ensures every session begins with proper setup and planning
-
-#### Session End Protocol ⚠️ MANDATORY
-Prevents missing documentation with clear checklist and visual warnings
-
-#### TodoWrite Integration 📋
-Pre-built checklist for copying into Claude Code's TodoWrite tool for session tracking
-
-### Key Benefits:
-- **Prevents missing session documentation** with impossible-to-miss warnings
-- **Ensures consistent project tracking** across all development sessions  
-- **Integrates with Claude Code TodoWrite** functionality for seamless workflow
-- **Visual warnings** make protocols clear and prominent
-
-See `CUSTOMIZATION_GUIDE.md` for detailed setup instructions.
-
-## New in v1.3.0: Systematic Workflow Integration 🚀
-
-### Documentation Maintenance Workflows
-
-The template now includes systematic workflow templates for maintaining project documentation during development:
-
-#### PRD Evolution Workflow 📋
-- **Purpose**: Systematic requirement evolution capture during implementation sessions
-- **Trigger**: Requirements invalidated, new requirements discovered, or specificity updates needed
-- **Efficiency**: Reduces PRD update time from 1-2 hours to 30-45 minutes
-- **Template**: `docs/workflows/prd-evolution-prompt.md`
-
-#### Context Audit Workflow 🔄
-- **Purpose**: Comprehensive context documentation updates for architectural changes
-- **Trigger**: Major architecture shifts, technology changes, or approach pivots
-- **Efficiency**: Reduces context update time from 2-3 hours to ~1 hour
-- **Template**: `docs/workflows/context-audit-prompt.md`
-
-#### Enhanced Session End Protocol
-- **Step 3**: PRD Evolution Check with systematic template reference
-- **Step 4**: Context Audit Check with trigger condition guidance
-- **Integration**: Automatic workflow triggers prevent documentation maintenance gaps
-
-### Key Benefits:
-- **Prevents context drift** and misleading documentation through systematic audits
-- **Captures institutional knowledge** with evidence-based requirement evolution
-- **Scales documentation maintenance** from small to enterprise projects
-- **Reduces maintenance overhead** through structured, repeatable processes
-
-These workflows are battle-tested patterns discovered through real project development and validated for effectiveness.
-
-## Usage Patterns
-
-1. **GitHub Template** - Use "Use this template" button
-2. **Clone & Bootstrap** - Clone and run bootstrap script
-3. **Selective Import** - Copy only needed templates
-
-See `setup/SETUP_GUIDE.md` for detailed instructions.
+Inspired by [ai-dev-tasks](https://github.com/snarktank/ai-dev-tasks) (Apache 2.0) and modern template tools.

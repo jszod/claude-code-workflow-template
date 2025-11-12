@@ -1,417 +1,599 @@
-# Claude Code Workflow Template Setup Guide
+# Claude Code Workflow Template - Setup Guide
 
-This guide shows you how to set up and use the automated Claude Code workflow templates for maximum productivity.
+Complete guide for using the Claude Code workflow template with hybrid structure and two-level PRD approach.
 
-## One-Time Setup: Create Your Template Repository
+## Table of Contents
 
-### Step 1: Create Template Repository (5 minutes)
+1. [Quick Start](#quick-start)
+2. [Template Structure](#template-structure)
+3. [Initialization Options](#initialization-options)
+4. [Two-Level PRD Workflow](#two-level-prd-workflow)
+5. [Feature Development Patterns](#feature-development-patterns)
+6. [GitHub Integration](#github-integration)
+7. [Session-Based Development](#session-based-development)
+8. [Best Practices](#best-practices)
 
-1. **Create repository**:
-   ```bash
-   gh repo create claude-code-workflow-template --public
-   cd claude-code-workflow-template
-   ```
-
-2. **Set up repository structure**:
-   ```bash
-   mkdir -p {templates,setup/github-templates/ISSUE_TEMPLATE,examples,docs}
-   ```
-
-3. **Copy template files** to proper locations:
-   ```bash
-   # Core templates
-   mv CLAUDE_TEMPLATE.md templates/
-   mv PRD_TEMPLATE.md templates/
-   mv ISSUE_TEMPLATE.md templates/
-   mv PR_TEMPLATE.md templates/
-   mv DOCUMENTATION_STRUCTURE_GUIDE.md templates/
-   
-   # This setup guide
-   mv CLAUDE_TEMPLATE_SETUP.md setup/SETUP_GUIDE.md
-   ```
-
-### Step 2: Create Bootstrap Script (10 minutes)
-
-Create `setup/bootstrap.sh`:
-
-```bash
-#!/bin/bash
-set -e
-
-PROJECT_NAME=$1
-PROJECT_DESCRIPTION=$2
-
-# Validation
-if [ -z "$PROJECT_NAME" ]; then
-    echo "❌ Usage: ./bootstrap.sh <project-name> [description]"
-    echo "   Example: ./bootstrap.sh knowledge-graph 'AI-powered semantic data processor'"
-    exit 1
-fi
-
-echo "🚀 Bootstrapping '$PROJECT_NAME' with Claude Code workflow..."
-
-# Create directory structure
-echo "📁 Creating directory structure..."
-mkdir -p docs/{sessions,decisions,architecture,workflows,research}
-mkdir -p .github/ISSUE_TEMPLATE
-
-# Copy core templates
-echo "📝 Setting up core templates..."
-cp templates/CLAUDE_TEMPLATE.md CLAUDE.md
-cp templates/PRD_TEMPLATE.md docs/${PROJECT_NAME}-prd.md
-cp templates/DOCUMENTATION_STRUCTURE_GUIDE.md docs/documentation-guide.md
-cp templates/PR_TEMPLATE.md .github/pull_request_template.md
-
-# Copy GitHub issue templates
-echo "🔧 Setting up GitHub integration..."
-cp setup/github-templates/ISSUE_TEMPLATE/* .github/ISSUE_TEMPLATE/ 2>/dev/null || echo "⚠️  GitHub issue templates not found - you'll need to set these up manually"
-
-# Basic project-specific replacements
-if [ ! -z "$PROJECT_DESCRIPTION" ]; then
-    sed -i.bak "s/{{PROJECT_DESCRIPTION}}/$PROJECT_DESCRIPTION/g" CLAUDE.md docs/${PROJECT_NAME}-prd.md
-    sed -i.bak "s/{{PROJECT_NAME}}/$PROJECT_NAME/g" CLAUDE.md docs/${PROJECT_NAME}-prd.md
-    rm -f CLAUDE.md.bak docs/${PROJECT_NAME}-prd.md.bak
-fi
-
-# Create initial session file
-echo "📋 Creating initial session template..."
-cat > docs/sessions/session-001-initial-setup.md << EOF
-# Session 001: Initial Setup - $(date +%Y-%m-%d)
-
-## Session Goal
-Set up project foundation and begin first development tasks.
-
-## Accomplishments
-- [x] Project bootstrapped with Claude Code workflow
-- [ ] PRD completed with requirements and success criteria
-- [ ] Development environment configured
-- [ ] First GitHub issues created
-
-## Next Session Plan
-- Complete PRD document: docs/${PROJECT_NAME}-prd.md
-- Customize CLAUDE.md with project-specific details
-- Set up development environment
-- Create GitHub milestone and issues
-- Begin first feature development
-
-## Bootstrap Details
-- Project: $PROJECT_NAME
-- Description: $PROJECT_DESCRIPTION
-- Bootstrap Date: $(date +%Y-%m-%d)
-EOF
-
-echo ""
-echo "✅ Bootstrap complete! Next steps:"
-echo ""
-echo "1. 📋 Complete PRD: docs/${PROJECT_NAME}-prd.md"
-echo "2. ⚙️  Customize CLAUDE.md (replace remaining {{}} placeholders)"
-echo "3. 🏷️  Create GitHub labels:"
-echo '   gh label create "priority:high" --color "d73a4a"'
-echo '   gh label create "priority:medium" --color "fbca04"'
-echo '   gh label create "priority:low" --color "0e8a16"'
-echo '   gh label create "in-progress" --color "1d76db"'
-echo '   gh label create "ready-for-review" --color "0e8a16"'
-echo '   gh label create "completed" --color "5319e7"'
-echo "4. 🎯 Create first GitHub milestone and issues from PRD"
-echo "5. 🚀 Start your first Claude Code development session!"
-echo ""
-echo "📖 See docs/documentation-guide.md for detailed workflow instructions"
-```
-
-### Step 3: Create GitHub Issue Templates (10 minutes)
-
-Create individual template files in `setup/github-templates/ISSUE_TEMPLATE/`:
-
-**`setup/github-templates/ISSUE_TEMPLATE/feature.md`**:
-```yaml
 ---
-name: Feature Request
-about: Suggest a new feature for this project
-title: '[FEATURE] '
-labels: enhancement, priority:medium
-assignees: ''
----
-
-## Summary
-Brief description of the feature and its value to users.
-
-## Problem Statement
-What problem does this solve? What user pain point does it address?
-
-## Proposed Solution
-High-level approach to implementing this feature.
-
-## Acceptance Criteria
-- [ ] Specific measurable outcome
-- [ ] Specific measurable outcome  
-- [ ] Tests written and passing
-- [ ] Documentation updated
-- [ ] Ready for self-review
-
-## Technical Considerations
-- **Complexity**: Low/Medium/High
-- **Dependencies**: List any blocking issues
-- **Testing Strategy**: How will this be tested?
-
-## Definition of Done
-- [ ] Feature works as described in acceptance criteria
-- [ ] All tests pass (including new tests)
-- [ ] Code follows project conventions
-- [ ] No breaking changes or breaking changes documented
-- [ ] PR self-reviewed and ready for merge
-```
-
-**`setup/github-templates/ISSUE_TEMPLATE/bug.md`**:
-```yaml
----
-name: Bug Report  
-about: Report a bug or issue
-title: '[BUG] '
-labels: bug, priority:high
-assignees: ''
----
-
-## Bug Description
-Clear description of the bug and its impact.
-
-## Steps to Reproduce
-1. Step 1
-2. Step 2  
-3. Step 3
-
-## Expected vs Actual Behavior
-**Expected**: What should happen?
-**Actual**: What actually happens?
-
-## Environment
-- OS: [OS info]
-- Version: [App version]
-
-## Acceptance Criteria
-- [ ] Bug no longer reproduces
-- [ ] Regression test added
-- [ ] No new bugs introduced
-- [ ] Ready for self-review
-
-## Definition of Done
-- [ ] Bug fixed and verified
-- [ ] Root cause documented
-- [ ] Regression test added
-- [ ] All tests pass
-- [ ] PR self-reviewed
-```
-
-**`setup/github-templates/ISSUE_TEMPLATE/technical.md`**:
-```yaml
----
-name: Technical Task
-about: Technical improvement or refactoring
-title: '[TECH] '
-labels: technical, priority:medium
-assignees: ''
----
-
-## Task Description
-What technical work needs to be done?
-
-## Context
-Why is this needed? What does it enable?
-
-## Implementation Plan
-1. Step 1
-2. Step 2
-3. Step 3
-
-## Acceptance Criteria
-- [ ] Technical outcome achieved
-- [ ] Tests updated/added
-- [ ] Documentation updated
-- [ ] Ready for self-review
-
-## Definition of Done
-- [ ] Implementation complete
-- [ ] All tests pass
-- [ ] Performance requirements met
-- [ ] Breaking changes documented (if any)
-- [ ] PR self-reviewed
-```
-
-### Step 4: Create Repository README (10 minutes)
-
-Create `README.md`:
-```markdown
-# Claude Code Workflow Template
-
-Professional development workflow templates for Claude Code projects.
 
 ## Quick Start
 
-### For New Projects
-```bash
-# Clone this template
-git clone https://github.com/yourusername/claude-code-workflow-template.git my-new-project
-cd my-new-project
-rm -rf .git
-
-# Bootstrap your project (creates GitHub repo automatically)
-chmod +x setup/bootstrap.sh
-./setup/bootstrap.sh my-new-project "Brief project description" private
-```
-
-### For Existing Projects
-```bash
-# Add templates to existing project
-curl -sSL https://raw.githubusercontent.com/yourusername/claude-code-workflow-template/main/setup/bootstrap.sh | bash -s -- my-project
-```
-
-## What You Get
-
-- 📋 **Structured PRD Template** - Requirements and success metrics
-- ⚙️ **CLAUDE.md Workflow** - Session tracking and development context  
-- 🔧 **GitHub Integration** - Issue/PR templates and labels
-- 📚 **Documentation Framework** - Sessions, decisions, architecture
-- 🎯 **Learning Integration** - Track learning goals with development
-- ✅ **Testing Strategy** - Progressive testing from MVP to production
-
-## Repository Structure
-
-- `templates/` - Core workflow templates
-- `setup/` - Bootstrap script and GitHub templates  
-- `examples/` - Complete example projects
-- `docs/` - Usage guides and changelog
-
-## Usage Patterns
-
-1. **GitHub Template** - Use "Use this template" button
-2. **Clone & Bootstrap** - Clone and run bootstrap script
-3. **Selective Import** - Copy only needed templates
-
-See `setup/SETUP_GUIDE.md` for detailed instructions.
-```
-
-### Step 5: Commit and Enable Template (5 minutes)
+### Initialize a New Project
 
 ```bash
-chmod +x setup/bootstrap.sh
-git add .
-git commit -m "Initial Claude Code workflow template"
-git push origin main
+# Option 1: From cloned template
+git clone https://github.com/jszod/claude-code-workflow-template.git
+cd claude-code-workflow-template
+./setup/init.sh my-project "Brief project description"
 
-# Make executable
-chmod +x setup/bootstrap.sh
-git add setup/bootstrap.sh
-git commit -m "Make bootstrap script executable"
-git push
+# Option 2: From GitHub template
+# Click "Use this template" on GitHub
+cd your-new-repo
+./setup/init.sh my-project "Brief project description"
 ```
 
-**Enable GitHub Template Feature**:
-1. Go to repository Settings
-2. Check "Template repository"
-3. Save changes
+The script will:
+- ✅ Copy visible template structure from `template-structure/`
+- ✅ Replace placeholders in `.template` files
+- ✅ Initialize git repository
+- ✅ Optionally create GitHub repository with labels and milestones
+- ✅ Create initial session documentation
 
-## Using Your Template for New Projects
+---
 
-### Method 1: Clone and Bootstrap (Recommended)
+## Template Structure
+
+### What Gets Copied
+
+When you run `init.sh`, this structure is copied from `template-structure/`:
+
+```
+your-new-project/
+├── docs/
+│   ├── features/          # Feature-level PRDs (empty initially)
+│   ├── tasks/             # Implementation task lists (empty initially)
+│   ├── sessions/          # Session logs (session-001 created)
+│   ├── decisions/         # Architecture Decision Records
+│   ├── architecture/      # Architecture documentation
+│   ├── workflows/         # Workflow automation prompts
+│   ├── research/          # Research and spikes
+│   ├── PRD.md             # High-level project PRD (customize this!)
+│   └── documentation-guide.md
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── feature.md     # Feature request template
+│   │   ├── bug.md         # Bug report template
+│   │   └── technical.md   # Technical task template
+│   └── pull_request_template.md
+├── CLAUDE.md              # Claude Code context file
+├── README.md              # Project README
+└── .gitignore
+```
+
+### What Stays in Template Repo
+
+These files remain in the template repository for reference during development:
+
+```
+claude-code-workflow-template/
+├── templates/
+│   ├── FEATURE_PRD_TEMPLATE.md       # Copy when creating features
+│   ├── TASK_GENERATION_TEMPLATE.md   # Copy when breaking down features
+│   ├── PRD_TEMPLATE.md               # Reference for project PRD
+│   └── workflows/                    # Workflow automation prompts
+│       ├── prd-evolution-prompt.md
+│       └── context-audit-prompt.md
+```
+
+**Important**: Keep the template repository accessible so you can reference these templates during development!
+
+---
+
+## Initialization Options
+
+### Script Usage
 
 ```bash
-# Create new project from template
-git clone https://github.com/yourusername/claude-code-workflow-template.git my-awesome-project
-cd my-awesome-project
-
-# Remove template git history
-rm -rf .git
-
-# Bootstrap with your project details (creates GitHub repo automatically)
-./setup/bootstrap.sh my-awesome-project "AI-powered document analyzer" private
+./setup/init.sh <project-name> [description]
 ```
 
-### Method 2: GitHub Template Button
+**Parameters**:
+- `project-name` (required): Your project name (used for directory and repository)
+- `description` (optional): Brief project description (defaults to "A new Claude Code project")
 
-1. Go to your template repository
-2. Click **"Use this template"** → **"Create a new repository"**
-3. Name your new project
-4. Clone the new repository
-5. Run bootstrap: `./setup/bootstrap.sh my-project "description"`
+**Interactive Prompts**:
+1. **Create GitHub repository?** (y/N)
+2. **Repository visibility:** Private (1) or Public (2)
 
-### Method 3: Direct Bootstrap (For Existing Projects)
+### Without Script (Manual)
+
+You can manually copy `template-structure/` if you prefer:
 
 ```bash
-# In your existing project directory
-curl -sSL https://raw.githubusercontent.com/yourusername/claude-code-workflow-template/main/setup/bootstrap.sh | bash -s -- existing-project "My existing project"
+cp -r template-structure/ ../my-project
+cd ../my-project
+
+# Manually replace {{PROJECT_NAME}} and {{PROJECT_DESCRIPTION}} in:
+# - CLAUDE.md.template → CLAUDE.md
+# - README.md.template → README.md
+# - docs/PRD.md.template → docs/my-project-prd.md
+
+# Remove .template extensions
+find . -name "*.template" -exec sh -c 'mv "$1" "${1%.template}"' _ {} \;
 ```
 
-## Post-Bootstrap: Starting Your First Development Session
+---
 
-After bootstrapping, you'll have:
-- ✅ Professional project structure
-- ✅ PRD template ready to fill out
-- ✅ CLAUDE.md configured with session tracking
-- ✅ **GitHub repository created and connected**
-- ✅ **GitHub labels and milestone set up automatically**
-- ✅ Initial session file ready
+## Two-Level PRD Workflow
 
-### Complete Your Project Setup (20-40 minutes)
+This template uses a **two-level approach** for requirements and planning:
 
-1. **Fill out your PRD** (`docs/{project-name}-prd.md`):
-   - Define the problem and solution clearly
-   - Set measurable success criteria
-   - Plan your implementation phases
-   - Include learning objectives
+### Level 1: Project-Level PRD (High-Level)
 
-2. **Customize CLAUDE.md**:
-   - Replace remaining `{{}}` placeholders
-   - Set up your development environment commands
-   - Define your architecture decisions
-   - Configure learning goals and progress tracking
+**File**: `docs/{project-name}-prd.md`
 
-3. **Create initial GitHub issues** from your PRD phases (GitHub setup is already done!)
+**Purpose**:
+- Overall product vision and goals
+- Target users and use cases
+- Technical architecture and stack
+- Success metrics and phases
+- Learning goals integration
 
-### Start Your First Claude Code Session
+**When to Create**:
+- At project initialization
+- Can start minimal for prototypes
+- Evolves as you build and learn
 
-Update your current session in CLAUDE.md:
+**Template Reference**: `templates/PRD_TEMPLATE.md`
+
+**Sections** (comprehensive, ~540 lines):
+1. Product Overview & Problem Statement
+2. Target Users & Use Cases
+3. Core Features & Functionality
+4. Security & Privacy
+5. Technical Requirements
+6. User Experience & Workflow
+7. Success Metrics
+8. Implementation Phases
+
+### Level 2: Feature-Level PRDs (Implementation Focus)
+
+**File**: `docs/features/{feature-name}-prd.md`
+
+**Purpose**:
+- Specific feature requirements
+- Acceptance criteria
+- Design considerations
+- Technical integration points
+
+**When to Create**:
+- When breaking down milestones into features
+- Before generating implementation tasks
+- After initial feature design exploration
+
+**Template Reference**: `templates/FEATURE_PRD_TEMPLATE.md`
+
+**Sections** (lightweight, 9 sections):
+1. Introduction/Overview
+2. Goals
+3. User Stories
+4. Functional Requirements
+5. Non-Goals
+6. Design Considerations
+7. Technical Considerations
+8. Success Metrics
+9. Open Questions
+
+### Level 3: Task Breakdowns (Execution)
+
+**File**: `docs/tasks/tasks-{feature-name}.md`
+
+**Purpose**:
+- Hierarchical implementation steps
+- Progress tracking via checkboxes
+- File change tracking
+- Implementation notes
+
+**When to Create**:
+- After completing feature PRD
+- Before starting implementation
+- Can be generated with Claude Code
+
+**Template Reference**: `templates/TASK_GENERATION_TEMPLATE.md`
+
+**Structure**:
 ```markdown
-### Current Session Notes
-**Session 001** - 2025-08-27
-- **Focus**: Project requirements completion and first feature planning
-- **Accomplishments**: [To be filled during session]
-- **Blockers Encountered**: [To be filled during session]  
-- **Next Steps**: [To be filled during session]
+- [ ] 0.0 Create feature branch
+- [ ] 1.0 Parent Task Category
+  - [ ] 1.1 Specific sub-task
+  - [ ] 1.2 Specific sub-task
+- [ ] 2.0 Next Parent Task
+  - [ ] 2.1 Sub-task
 ```
 
-Then start with Claude Code:
+---
+
+## Feature Development Patterns
+
+### Pattern A: GitHub-First (Quick Features)
+
+**Use When**: Simple features, rapid roadmap building, prototyping
+
+**Workflow**:
+
+```bash
+# 1. Create GitHub issue
+gh issue create \
+  --title "User Authentication" \
+  --label "feature,P0" \
+  --milestone "Phase 1" \
+  --body "Users need secure login functionality"
+
+# 2. Add to milestone, prioritize, sequence issues
+
+# 3. When ready to implement, generate feature PRD
+# Copy templates/FEATURE_PRD_TEMPLATE.md → docs/features/user-auth-prd.md
+# Fill out sections with Claude Code
+
+# 4. Generate task breakdown
+# Copy templates/TASK_GENERATION_TEMPLATE.md → docs/tasks/tasks-user-auth.md
+
+# 5. Update GitHub issue with links
+gh issue edit 15 --body "
+**Feature PRD**: docs/features/user-auth-prd.md
+**Tasks**: docs/tasks/tasks-user-auth.md
+..."
+
+# 6. Implement with session-based development
+git checkout -b feature/user-auth
+# Use TodoWrite for session micro-tasks
+# Check off tasks in docs/tasks/tasks-user-auth.md
+
+# 7. Create PR
+gh pr create
 ```
-I've completed my project bootstrap using the Claude Code workflow templates:
 
-✅ PRD filled out with clear requirements and success metrics
-✅ CLAUDE.md customized for my specific project  
-✅ GitHub repository configured with professional workflow
-✅ First milestone and issues created from PRD phases
+**Advantages**:
+- ✅ Fast roadmap visibility
+- ✅ Easy prioritization
+- ✅ Stakeholder collaboration
+- ✅ Immediate GitHub tracking
 
-Let's begin development with my first priority issue. Please use TodoWrite to plan this development session and let's start building!
+### Pattern B: Project-First (Complex Features)
+
+**Use When**: Complex features, design exploration needed, architectural decisions
+
+**Workflow**:
+
+```bash
+# 1. Create feature PRD to explore design
+# Copy templates/FEATURE_PRD_TEMPLATE.md → docs/features/payment-system-prd.md
+# Work with Claude Code to think through:
+#   - Integration points
+#   - Security considerations
+#   - Error handling
+#   - User flows
+
+# 2. Generate task breakdown
+# Copy templates/TASK_GENERATION_TEMPLATE.md → docs/tasks/tasks-payment-system.md
+
+# 3. Create GitHub issue from completed PRD
+gh issue create \
+  --title "Payment System Integration" \
+  --label "feature,P1" \
+  --body-file docs/features/payment-system-prd.md
+
+# 4. Issue already has rich context and acceptance criteria
+
+# 5. Implement with task tracking
+git checkout -b feature/payment-system
+# Check off tasks as you go
+
+# 6. Create PR
+gh pr create
 ```
 
-## Ongoing Development Workflow
+**Advantages**:
+- ✅ Thorough design exploration
+- ✅ Rich issue details from start
+- ✅ Better for complex features
+- ✅ Documented decision process
 
-### During Each Session
-1. **Use TodoWrite** for micro-task planning and tracking
-2. **Update CLAUDE.md** session notes in real-time
-3. **Document decisions** in `docs/decisions/` as you make them
-4. **Follow GitHub workflow** with proper issue→branch→PR→merge cycle
-5. **Track learning progress** alongside feature development
+### Pattern C: Hybrid (Realistic)
 
-### Session End Protocol
-1. **Complete session notes** in `docs/sessions/session-NNN-topic.md`
-2. **Update CLAUDE.md** with accomplishments and next steps
-3. **Update GitHub issues** with progress and blockers
-4. **Commit all changes** with descriptive messages
-5. **Plan next session** priorities and focus
+**In Practice**: You'll use both patterns depending on the feature:
 
-### Growing Your Template
+```
+High-Level PRD
+    ↓
+Identify ~10 Features
+    ↓
+┌─────────────────┴──────────────────┐
+│                                    │
+Simple Features              Complex Features
+(GitHub-First)               (Project-First)
+│                                    │
+Create Issues                  Write Feature PRDs
+Immediately                    (Explore Design)
+│                                    │
+Generate PRD                   Create Issues
+When Ready                     From PRDs
+│                                    │
+└──────────────┬────────────────────┘
+               ↓
+        Generate Tasks
+               ↓
+        Implement Feature
+               ↓
+         Track Progress
+               ↓
+          Create PR
+```
 
-As you use this workflow:
-- **Document improvements** in your template repository
-- **Add new patterns** you discover
-- **Update bootstrap script** with lessons learned
-- **Share successful templates** across your projects
+---
 
-The goal is continuous improvement of your development workflow, captured in reusable templates that make every new project start faster and more professionally.
+## GitHub Integration
+
+### Labels (Auto-Created)
+
+| Label | Color | Purpose |
+|-------|-------|---------|
+| `P0-critical` | Red | Critical path, MVP blockers |
+| `P1-high` | Orange | High priority, important |
+| `P2-medium` | Yellow | Medium priority |
+| `P3-low` | Green | Low priority, nice to have |
+| `in-progress` | Blue | Currently being worked on |
+| `ready-for-review` | Green | Ready for code review |
+| `feature` | Light Blue | New feature |
+| `bug` | Red | Bug fix |
+| `technical` | Purple | Technical improvement |
+
+### Issue Templates
+
+Three professional templates in `.github/ISSUE_TEMPLATE/`:
+
+1. **feature.md** - Feature requests with acceptance criteria
+2. **bug.md** - Bug reports with reproduction steps
+3. **technical.md** - Technical tasks for refactoring/improvements
+
+### Milestone Tracking
+
+Initial milestone created: "Phase 1: MVP Foundation" (6 weeks)
+
+**Recommended Structure**:
+- Phase 1: MVP Foundation (core features)
+- Phase 2: Feature Enhancement (polish and extras)
+- Phase 3: Production Readiness (hardening)
+
+---
+
+## Development Plan Tracking
+
+### PLAN.md - Your Dashboard
+
+**File**: `docs/PLAN.md`
+
+**Purpose**: Single-page view of current sprint, active features, and priorities.
+
+**Pattern: Reference, Don't Duplicate**
+- GitHub issues are the source of truth
+- PLAN.md links to issues and provides curated view
+- Update takes ~10 seconds per feature
+
+**Workflow with GitHub:**
+```bash
+# 1. Create GitHub issue
+gh issue create --title "User Auth" --milestone "Phase 1"
+
+# 2. Add to PLAN.md (one line)
+echo "- [#1 User Auth](link) - P0" >> docs/PLAN.md
+
+# 3. Create feature PRD with Claude
+# 4. Link PRD in GitHub issue
+# 5. Update PLAN.md status as you work
+```
+
+**Workflow without GitHub:**
+```bash
+# Just track in PLAN.md
+# Add feature: "- User Auth - P0"
+# Create PRD, generate tasks, implement
+# Update status in PLAN.md as you go
+```
+
+**What to Track:**
+- **In Progress** - Features actively being worked on
+- **Ready to Start** - Next up
+- **Blocked** - Waiting on dependencies
+- **Backlog** - Prioritized future work
+- **Completed** - Done this sprint
+
+---
+
+## Session-Based Development
+
+### Session Structure
+
+Each development session should:
+
+1. **Start**: Check `docs/PLAN.md` for active features
+2. **Update CLAUDE.md**: Set current session focus
+3. **Work**: Implement, check off tasks in task files
+4. **Update PLAN.md**: Quick status note (~5 seconds)
+5. **Document**: Update session log with accomplishments
+6. **Commit**: Commit task file updates with code changes
+
+### Session File Template
+
+```markdown
+# Session {NUMBER}: {TITLE} - {DATE}
+
+## Session Goal
+{What you want to accomplish}
+
+## Accomplishments
+- [x] {Completed item}
+- [ ] {In progress}
+
+## Current Focus
+{Active GitHub issue and task}
+
+## Blockers
+{Any impediments}
+
+## Next Session Plan
+{What to tackle next}
+
+## Notes
+{Implementation notes, decisions, learnings}
+```
+
+### Integration with TodoWrite
+
+**Task File** (permanent, version controlled):
+```markdown
+- [ ] 2.0 Implement user registration
+  - [ ] 2.1 Create POST /api/register route
+  - [ ] 2.2 Add email validation
+  - [ ] 2.3 Hash password with bcrypt
+```
+
+**TodoWrite** (session-level, transient):
+```
+✓ Implementing email validation
+  - Set up validator function
+  - Add regex pattern
+  - Add DNS check
+  - Write edge case tests
+```
+
+**Relationship**: TodoWrite tracks current micro-tasks, task file tracks overall feature progress.
+
+---
+
+## Best Practices
+
+### PRD Evolution
+
+As you build, your understanding evolves. Update PRDs:
+
+**Project-Level PRD**:
+- Update quarterly or when major pivots occur
+- Use `templates/workflows/prd-evolution-prompt.md` for systematic updates
+
+**Feature-Level PRDs**:
+- Update during implementation if requirements change
+- Add notes section for discovered complexities
+- Keep "Open Questions" section current
+
+### Task File Hygiene
+
+- ✅ Check off tasks as you complete them (not in batches)
+- ✅ Commit task file with related code changes
+- ✅ Add notes for unexpected complexity
+- ✅ Update "Current Focus" section
+
+### Documentation Maintenance
+
+**When to Update**:
+- **CLAUDE.md**: Every session (current focus, recent wins)
+- **Session Files**: During/end of each session
+- **Task Files**: As you complete tasks
+- **PRDs**: When requirements evolve
+- **Decisions**: When making architectural choices
+
+**Context Audit Triggers**:
+- Major architecture changes
+- Technology stack changes
+- Approach pivots
+- Use `templates/workflows/context-audit-prompt.md`
+
+### GitHub Workflow
+
+**Professional Cycle**:
+```
+Issue → Branch → Implementation → PR → Review → Merge
+```
+
+**Issue Management**:
+- Assign yourself when starting work
+- Add `in-progress` label
+- Comment with branch name
+- Update checklist only for major milestones
+- Link to feature PRD and task file
+
+**PR Best Practices**:
+- Reference issue: "Closes #X"
+- Link to task file for reviewer context
+- Check all acceptance criteria met
+- Ensure tests pass
+
+---
+
+## Troubleshooting
+
+### Script Issues
+
+**Problem**: `init.sh` can't find template-structure/
+**Solution**: Run from template repo root: `./setup/init.sh ...`
+
+**Problem**: Date calculation fails in milestone creation
+**Solution**: Script handles this gracefully, just sets milestone without due date
+
+**Problem**: GitHub CLI not authenticated
+**Solution**: Run `gh auth login` before running init.sh
+
+### Workflow Questions
+
+**Q: Do I always need both GitHub issues AND feature PRDs?**
+A: No! For simple features, GitHub issue may be enough. Create feature PRD when you need to think through design complexity.
+
+**Q: Can I use this without GitHub?**
+A: Yes! Use task files for tracking, skip GitHub integration. Just track progress in task markdown files.
+
+**Q: What if my feature changes during implementation?**
+A: Update the feature PRD and task file. They're version controlled, so you have history of changes.
+
+**Q: How detailed should tasks be?**
+A: Detailed enough that each sub-task is 15-60 minutes of work. See examples in TASK_GENERATION_TEMPLATE.md.
+
+---
+
+## Advanced Usage
+
+### Custom Workflows
+
+Add your own templates to `docs/workflows/`:
+- Code review checklists
+- Deployment procedures
+- Testing protocols
+- Release processes
+
+### Pattern Library
+
+Document reusable patterns in `templates/docs/patterns/`:
+- Development patterns
+- Testing patterns
+- Integration patterns
+
+### Team Adaptation
+
+For teams:
+- Add code review assignments
+- Customize PR template with team checklists
+- Add team-specific labels
+- Create team workflow documentation
+
+---
+
+## Next Steps
+
+1. **Customize your project PRD**: Fill out `docs/{project-name}-prd.md`
+2. **Plan your first features**: Create GitHub issues or feature PRDs
+3. **Start developing**: Use feature PRD → task generation → implementation cycle
+4. **Iterate**: Update documentation as you learn and build
+
+**Resources**:
+- Main README: Project overview and quick reference
+- Template repository: Reference templates anytime
+
+Happy coding with Claude Code! 🎉

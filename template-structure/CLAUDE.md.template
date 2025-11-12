@@ -1,9 +1,4 @@
- # Claude Code Development Context
-
-<!--
-CLAUDE_TEMPLATE.md - Generic template for Claude Code project workflows
-Copy this file to CLAUDE.md in your project root and customize the sections marked with {{}} placeholders.
--->
+# Claude Code Development Context
 
 ## Project Overview
 {{PROJECT_DESCRIPTION}} - {{BRIEF_TECHNICAL_SUMMARY}}.
@@ -25,12 +20,10 @@ Copy this file to CLAUDE.md in your project root and customize the sections mark
 
 **Next PRD Review**: {{NEXT_PRD_REVIEW_DATE}}
 
-## Current Sprint
-**Sprint {{SPRINT_NUMBER}}**: {{SPRINT_NAME}}
-- **GitHub Milestone**: [{{MILESTONE_NAME}}]({{MILESTONE_URL}})
-- **Goal**: {{SPRINT_GOAL}}
-- **Duration**: {{SPRINT_DURATION}} (due {{DUE_DATE}})
-- **Status**: {{SPRINT_STATUS}}
+## Current Development Plan
+**Plan Location**: `docs/PLAN.md`
+**Sprint Goal**: {{SPRINT_GOAL}}
+**Active Features**: See PLAN.md for full list
 
 ## Current Session Focus
 **Session**: {{SESSION_DESCRIPTION}}
@@ -567,19 +560,3 @@ After PR is merged:
 3. **Update milestone progress** if applicable
 4. **Clean up local branch**: `git branch -d {{BRANCH_PREFIX}}/X-description`
 5. **Update project board** by moving issue to "Done" column
-
-<!--
-CUSTOMIZATION CHECKLIST:
-□ Create PRD using PRD_TEMPLATE.md (copy to docs/{{PROJECT_NAME}}-prd.md)
-□ Replace all {{}} placeholders with project-specific values
-□ Update Development Environment commands for your stack
-□ Configure Code Quality tools (.flake8, eslint, etc.) for your language
-□ Customize Architecture Decisions for your project
-□ Add your GitHub milestone and issue URLs
-□ Update Key Files & Components structure
-□ Modify Test Strategy for your framework
-□ Set Branch & Commit conventions for your team
-□ Configure Testing Commands for your setup
-□ Update Project Board name and current issues
-□ Remove this checklist when complete
--->

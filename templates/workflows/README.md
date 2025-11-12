@@ -19,7 +19,7 @@ This directory contains systematic workflow templates for maintaining project do
 ## Workflow Integration
 
 ### Session End Protocol Integration
-Both workflows are integrated into the mandatory session end protocol in `CLAUDE_TEMPLATE.md`:
+Both workflows are integrated into the mandatory session end protocol in the CLAUDE.md template:
 
 **Step 3**: PRD Evolution Check - Did this session reveal new requirements or invalidate existing ones?
 - If YES: Run PRD evolution analysis using `docs/workflows/prd-evolution-prompt.md`

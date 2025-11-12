@@ -8,83 +8,80 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture & Structure
 
-This is a template repository designed to be forked/cloned and bootstrapped into new projects. The core architecture consists of:
+This is a template repository using a **hybrid structure approach** - visible template structure with minimal automation. The core architecture consists of:
 
-### Template System
-- **`templates/`** - Core workflow templates that get copied to new projects
-  - `CLAUDE_TEMPLATE.md` - The main CLAUDE.md template with placeholders
-  - `PRD_TEMPLATE.md` - Comprehensive Product Requirements Document template
-  - `PR_TEMPLATE.md` - GitHub Pull Request template
-  - `README_TEMPLATE.md` - Project README template
-  - `DOCUMENTATION_STRUCTURE_GUIDE.md` - Documentation organization guide
+### Visible Template Structure
+- **`template-structure/`** - Complete visible project structure that gets copied to new projects
+  - Users can browse this directory to see exactly what they'll get
+  - Contains `.template` files with placeholders (e.g., `CLAUDE.md.template`)
+  - Includes complete directory layout with `.gitkeep` files
+  - Contains GitHub issue templates, PR templates, and documentation structure
 
-### Bootstrap System
-- **`setup/bootstrap.sh`** - Main bootstrap script that:
-  - Creates project directory structure (`docs/sessions`, `docs/decisions`, etc.)
-  - Copies and customizes templates with project-specific values
-  - Creates GitHub repository with proper labels and milestone
-  - Sets up issue templates and workflow integration
-  - Initializes first session documentation
+### Feature Development Templates
+- **`templates/`** - Reference materials used DURING development (not copied initially)
+  - `FEATURE_PRD_TEMPLATE.md` - Lightweight 9-section feature PRD (copy when creating features)
+  - `TASK_GENERATION_TEMPLATE.md` - Hierarchical task breakdown template (copy when planning implementation)
+  - `PRD_TEMPLATE.md` - Comprehensive project-level PRD reference
+  - `docs/patterns/` - Development pattern examples
+  - `docs/sessions/` - Session template examples
+  - `docs/decisions/` - Architecture Decision Record templates
+  - `workflows/` - Workflow automation prompts (PRD evolution, context audit)
 
-### GitHub Integration
-- **`setup/github-templates/ISSUE_TEMPLATE/`** - Professional issue templates:
-  - `feature.md` - Feature request template with acceptance criteria
-  - `bug.md` - Bug report template with reproduction steps
-  - `technical.md` - Technical task template for refactoring/improvements
+### Initialization System
+- **`setup/init.sh`** - Minimal initialization script that:
+  - Copies visible structure from `template-structure/`
+  - Replaces placeholders in `.template` files (simple sed operations)
+  - Initializes git repository
+  - Optionally creates GitHub repository with labels and milestones
+  - Creates initial session documentation
 
-### Documentation Framework
-- **Session-based development** - Track progress through numbered sessions in `docs/sessions/`
-- **Architecture Decision Records** - Document key decisions in `docs/decisions/`
-- **Learning integration** - Combine skill development with feature development
+### Two-Level PRD Approach
+- **Project-level PRD** - High-level vision in `docs/{project-name}-prd.md`
+- **Feature-level PRDs** - Lightweight specs in `docs/features/{feature-name}-prd.md`
+- **Task breakdowns** - Implementation steps in `docs/tasks/tasks-{feature-name}.md`
+- **Flexible workflows** - Supports both GitHub-first and project-first planning
 
 ## Development Commands
 
-This template repository has no build/test commands as it's a template. However, the bootstrap script creates a project structure that includes:
+This template repository has no build/test commands as it's a template. However, the initialization script creates projects with the following structure:
 
-- **Bootstrap a new project**: `./setup/bootstrap.sh <project-name> [description]`
-- **Bootstrap from remote**: `curl -sSL https://raw.githubusercontent.com/jszod/claude-code-workflow-template/main/setup/bootstrap.sh | bash -s -- my-project`
+- **Initialize a new project**: `./setup/init.sh <project-name> [description]`
+- **Test initialization**: `./setup/init.sh test-project "Test description"` (creates in parent directory)
+- **Browse template structure**: Explore `template-structure/` to see what gets copied
 
 ## Template Usage Workflow
 
 ### For Template Maintainers
-1. Make improvements to templates in `templates/` directory
-2. Update `setup/bootstrap.sh` if new templates or structure changes are needed
-3. Test bootstrap process with sample projects
-4. Update documentation in `setup/SETUP_GUIDE.md`
+1. **Structure Changes**: Modify files in `template-structure/` directory
+2. **Feature Templates**: Update `templates/` for feature development reference materials
+3. **Script Updates**: Update `setup/init.sh` only if placeholder logic or GitHub automation changes
+4. **Documentation**: Keep `setup/SETUP_GUIDE.md` and `README.md` current
+5. **Testing**: Test with `./setup/init.sh test-project "test"` and verify structure
 
 ### For Template Users
 1. Clone this repository or use "Use this template" on GitHub
-2. Run bootstrap script: `./setup/bootstrap.sh my-project "Project description"`
+2. Run initialization script: `./setup/init.sh my-project "Project description"`
 3. Complete the generated PRD in `docs/my-project-prd.md`
 4. Customize the generated `CLAUDE.md` file
-5. Create first GitHub milestone and issues
-6. Begin development with Claude Code
+5. Plan features using GitHub issues or feature PRDs (two workflows supported)
+6. Use feature development templates from original repo during implementation
+7. Begin development with Claude Code
 
-## Key Features
+## Template Features
 
-### Professional Workflow Integration
-- **GitHub-first development** with proper issue → branch → PR → merge cycle
-- **Priority-based issue management** with color-coded labels
-- **Milestone tracking** for phase-based development
-- **Professional issue templates** with acceptance criteria and DoD
-
-### Session-Based Development
-- **TodoWrite integration** for micro-task planning within Claude Code sessions
-- **Session documentation** in `docs/sessions/` with accomplishments and blockers
-- **Real-time CLAUDE.md updates** tracking current session focus and progress
-- **Learning goal integration** alongside feature development
-
-### Extensible Documentation
-- **Structured documentation** with clear organization in `docs/`
-- **Architecture Decision Records** for capturing technical choices
-- **Progressive testing strategy** from MVP to production-ready
-- **Learning progress tracking** with measurable outcomes
+### What Bootstrapped Projects Get
+- **GitHub-first development** - Issue → branch → PR → merge cycle
+- **Priority-based issue management** - Color-coded labels (P0-P3)
+- **Session-based development** - TodoWrite integration and session logs
+- **Two-level PRD workflow** - Project vision + feature specs + task breakdowns
+- **Architecture Decision Records** - Template for capturing technical choices
+- **Professional issue templates** - Feature, bug, and technical task templates
 
 ### Bootstrap Automation
-- **One-command setup** creates complete project structure
-- **GitHub integration** with automated label and milestone creation
-- **Template customization** replaces placeholders with project values
-- **Clean separation** between template mechanics and actual project work
+- **One-command setup** - Creates complete project structure
+- **GitHub integration** - Automated label and milestone creation
+- **Smart placeholder replacement** - Customizes templates with project values
+- **Optional GitHub repo creation** - Prompts for visibility and auto-creates
 
 ## Template Philosophy
 
@@ -100,28 +97,49 @@ This template embodies several key principles:
 
 ```
 claude-code-workflow-template/
-├── templates/                  # Core workflow templates
-│   ├── CLAUDE_TEMPLATE.md     # Main CLAUDE.md template
-│   ├── PRD_TEMPLATE.md        # Product Requirements Document
-│   ├── PR_TEMPLATE.md         # Pull Request template
-│   ├── README_TEMPLATE.md     # Project README template
-│   └── DOCUMENTATION_STRUCTURE_GUIDE.md
-├── setup/                     # Bootstrap system
-│   ├── bootstrap.sh          # Main bootstrap script
-│   ├── SETUP_GUIDE.md        # Detailed setup instructions
-│   └── github-templates/     # GitHub issue templates
-├── docs/                     # Template documentation
-├── examples/                 # Example bootstrapped projects
-└── README.md                # Template usage guide
+├── template-structure/           # ← Visible project structure (gets copied)
+│   ├── docs/
+│   │   ├── features/            # Feature-level PRDs
+│   │   ├── tasks/               # Implementation task lists
+│   │   ├── sessions/            # Development session logs
+│   │   ├── decisions/           # Architecture Decision Records
+│   │   ├── PRD.md.template      # Project-level PRD template
+│   │   └── documentation-guide.md
+│   ├── .github/
+│   │   ├── ISSUE_TEMPLATE/      # Issue templates (feature, bug, technical)
+│   │   └── pull_request_template.md
+│   ├── CLAUDE.md.template       # Claude Code context
+│   ├── README.md.template       # Project README
+│   └── .gitignore
+├── templates/                    # Reference materials for development
+│   ├── FEATURE_PRD_TEMPLATE.md  # Lightweight feature PRD (9 sections)
+│   ├── TASK_GENERATION_TEMPLATE.md  # Task breakdown template
+│   ├── PRD_TEMPLATE.md          # Comprehensive PRD reference
+│   ├── docs/
+│   │   ├── patterns/            # Development pattern examples
+│   │   ├── sessions/            # Session template examples
+│   │   └── decisions/           # ADR templates
+│   └── workflows/               # Workflow automation prompts
+├── setup/
+│   ├── init.sh                  # Minimal initialization script
+│   └── SETUP_GUIDE.md          # Complete workflow documentation
+├── CLAUDE.md                    # Template repository context (this file)
+└── README.md                   # Template usage and quick start
 ```
 
 ## Working with Templates
 
 When making changes to this template repository:
 
-1. **Template Updates** - Modify files in `templates/` directory
-2. **Bootstrap Logic** - Update `setup/bootstrap.sh` for new features
-3. **Documentation** - Keep `setup/SETUP_GUIDE.md` current
-4. **Testing** - Test bootstrap process with new projects
+1. **Structure Changes** - Modify files in `template-structure/` (what users get)
+2. **Feature Templates** - Update `templates/` for development reference materials
+3. **Script Logic** - Update `setup/init.sh` only if placeholder replacement or GitHub automation changes
+4. **Documentation** - Keep `setup/SETUP_GUIDE.md` and `README.md` synchronized
+5. **Testing** - Test with `./setup/init.sh test-project "test"` before committing
 
-The bootstrap script automatically cleans up template-specific files after creating a new project, ensuring the generated project focuses on actual development rather than template mechanics.
+### Design Philosophy
+
+- **Transparency**: Users can browse `template-structure/` to see exactly what they'll get
+- **Simplicity**: Script only does placeholder replacement and optional GitHub setup
+- **Maintainability**: Structure changes = just edit files, not complex bash logic
+- **Separation**: Initial project structure vs. feature development templates are separate
