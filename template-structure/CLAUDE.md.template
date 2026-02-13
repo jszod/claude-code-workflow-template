@@ -3,6 +3,12 @@
 ## Project Overview
 {{PROJECT_DESCRIPTION}} - {{BRIEF_TECHNICAL_SUMMARY}}.
 
+## General Rules
+
+- **Only change what was explicitly requested.** Do not refactor, rename, add docstrings,
+  or "improve" code you didn't need to touch. If you notice something worth fixing, say so —
+  don't silently change it.
+
 ## Project Requirements & Specification
 **PRD Location**: `docs/{{PROJECT_NAME}}-prd.md`
 **Status**: {{PRD_STATUS}} <!-- Draft/Complete/Needs Update -->
@@ -340,6 +346,29 @@ This template includes proven patterns for effective human-AI collaboration disc
 - [ ] Create Pull Request (if issue work complete)
 - [ ] Self-review and merge PR
 - [ ] Update project board status
+```
+
+## Git Workflow & Branching Policy
+
+**⚠️ CRITICAL: ALL work MUST be done on feature branches. Never commit directly to `main`.**
+
+#### Branch Naming
+- `feature/XXX-short-description` — new features
+- `fix/XXX-short-description` — bug fixes
+- `docs/topic-description` — documentation only
+
+#### Workflow
+1. Create feature branch from main
+2. Do all work on feature branch with clear commit messages
+3. Push and create a Pull Request (even in solo development)
+4. Self-review PR, run tests, then merge
+5. Delete feature branch after merge
+
+#### Recovery (if you commit to main accidentally)
+```bash
+git branch feature/topic-name   # create branch at current commit
+git reset --hard HEAD~1          # move main back
+git checkout feature/topic-name  # switch to feature branch
 ```
 
 ## Standard Development Workflow
